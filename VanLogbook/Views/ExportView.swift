@@ -13,10 +13,15 @@ struct ExportView: View {
     @State private var errorMessage: String?
     @State private var showImporter = false
     @State private var importMessage: String?
+    /// One file importer for both pickers: SwiftUI only reliably supports one per view.
+    @State private var pickingFolder = false
+    @ObservedObject private var autoBackup = AutoBackup.shared
 
     var body: some View {
         NavigationStack {
             Form {
+                autoBackupSection
+
                 if !stays.isEmpty {
                     Section {
                         Toggle("Include photos", isOn: $includePhotos)
@@ -39,6 +44,7 @@ struct ExportView: View {
 
                 Section {
                     Button {
+                        pickingFolder = false
                         showImporter = true
                     } label: {
                         Label("Restore from backup file…", systemImage: "square.and.arrow.down")
@@ -66,15 +72,55 @@ struct ExportView: View {
             }
             .onAppear(perform: build)
             .onChange(of: includePhotos) { _, _ in build() }
-            .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
+            .fileImporter(isPresented: $showImporter,
+                          allowedContentTypes: pickingFolder ? [.folder] : [.json]) { result in
                 switch result {
+                case .success(let url) where pickingFolder:
+                    autoBackup.setFolder(url)
+                    Task { await autoBackup.backUpNow(container: context.container) }
                 case .success(let url):
                     restore(from: url)
                 case .failure(let error):
-                    importMessage = "Couldn't open the file: \(error.localizedDescription)"
+                    importMessage = "Couldn't open that: \(error.localizedDescription)"
                 }
             }
         }
+    }
+
+    private var autoBackupSection: some View {
+        Section {
+            if let folder = autoBackup.folderName {
+                LabeledContent("Folder", value: folder)
+                if let last = autoBackup.lastBackup {
+                    LabeledContent("Last backup", value: last.formatted(.relative(presentation: .named)))
+                }
+                Button {
+                    Task { await autoBackup.backUpNow(container: context.container) }
+                } label: {
+                    Label("Back up now", systemImage: "arrow.clockwise")
+                }
+                Button("Change folder…") { chooseFolder() }
+                Button("Turn off auto-backup", role: .destructive) { autoBackup.turnOff() }
+            } else {
+                Button {
+                    chooseFolder()
+                } label: {
+                    Label("Choose a backup folder…", systemImage: "folder.badge.plus")
+                }
+            }
+            if let error = autoBackup.lastError {
+                Text(error).font(.footnote).foregroundStyle(.red)
+            }
+        } header: {
+            Text("Auto-backup")
+        } footer: {
+            Text("Pick a folder once, ideally in iCloud Drive. After every change the app saves \(AutoBackup.fileName) there, photos included. To restore, use that file below.")
+        }
+    }
+
+    private func chooseFolder() {
+        pickingFolder = true
+        showImporter = true
     }
 
     private func build() {

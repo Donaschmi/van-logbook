@@ -19,6 +19,7 @@ Free provisioning expires after 7 days and the app stops opening. Plug in and pr
 that reinstalls over the top and **keeps your data**. Deleting the app deletes the logbook, so
 use **Logbook › Backup** (photos included) now and then and keep the JSON in Files or on your laptop.
 **Backup › Restore from backup file…** brings it back; nights already in the logbook are skipped.
+Better: **Backup › Choose a backup folder…** (e.g. in iCloud Drive) once, and the app rewrites `van-logbook-backup.json` there a few seconds after every change.
 
 ## What works offline
 

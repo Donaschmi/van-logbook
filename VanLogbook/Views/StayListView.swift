@@ -53,6 +53,7 @@ struct StayListView: View {
 
     private func delete(at offsets: IndexSet) {
         for index in offsets { context.delete(stays[index]) }
+        try? context.save()
     }
 }
 
