@@ -1,0 +1,36 @@
+# Van Logbook
+
+Offline logbook for nights in the van: GPS spot, cost (NZD), facilities, rating, photo and notes.
+Map of every stay (with route line) and spend per day, per region and per type of spot.
+
+## Run it on your iPhone (free Apple ID)
+
+1. Open `VanLogbook.xcodeproj` in Xcode 16 or later.
+2. Select the **VanLogbook** target › **Signing & Capabilities** › Team: your *Personal Team*.
+   If Xcode says the bundle ID is taken, change `com.donaschmi.vanlogbook` to anything unique.
+3. Plug in the iPhone (Developer Mode on: Settings › Privacy & Security › Developer Mode), pick it as the run destination, press Run.
+4. First launch only: Settings › General › VPN & Device Management › trust your developer certificate.
+
+Needs iOS 17+. No iCloud, push or other paid capabilities, so a Personal Team can sign it.
+
+## The 7-day thing
+
+Free provisioning expires after 7 days and the app stops opening. Plug in and press Run again:
+that reinstalls over the top and **keeps your data**. Deleting the app deletes the logbook, so
+use **Logbook › Backup** (photos included) now and then and keep the JSON in Files or on your laptop.
+**Backup › Restore from backup file…** brings it back; nights already in the logbook are skipped.
+
+## What works offline
+
+- Logging a night, GPS fix (slower first fix without signal), photos, stats: fully offline.
+- Region: looked up with Apple's geocoder when online; offline it guesses the nearest region
+  (editable). Place name is only suggested when online.
+- Map: pins and route always show; the base map tiles need data unless that area is cached.
+
+## Layout
+
+- `Models/` SwiftData `Stay` model, camp types, facilities, NZ regions
+- `Services/` one-shot GPS, region lookup, photo downscaling, JSON export
+- `Views/` logbook list, editor, detail, map, spend charts, export
+
+The export JSON (`StayRecord`) is the hook for later Jekyll / PolarSteps export.
