@@ -3,6 +3,12 @@
 Offline logbook for nights in the van: GPS spot, cost (NZD), facilities, rating, photo and notes.
 Map of every stay (with route line) and spend per day, per region and per type of spot.
 
+**Van tab (L300):** fuel, services, repairs, WOF, RUC, insurance. Scan the pump screen or a fuel
+receipt and on-device text recognition (Vision) fills in total, litres and $/L, checking that
+litres × price ≈ total; the odometer can be read from a photo too. Shows L/100 km (full-to-full),
+cost per km, and reminders for the next service (km or months), WOF expiry and RUC distance left.
+Date reminders are local notifications, which work on a free Apple ID.
+
 ## Run it on your iPhone (free Apple ID)
 
 1. Open `VanLogbook.xcodeproj` in Xcode 16 or later.
@@ -30,7 +36,7 @@ Better: **Backup › Choose a backup folder…** (e.g. in iCloud Drive) once, an
 
 ## Layout
 
-- `Models/` SwiftData `Stay` model, camp types, facilities, NZ regions
+- `Models/` SwiftData `Stay` and `VanEntry` models, van stats, camp types, facilities, NZ regions
 - `Services/` one-shot GPS, region lookup, photo downscaling, JSON export
 - `Views/` logbook list, editor, detail, map, spend charts, export
 

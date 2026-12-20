@@ -1,0 +1,381 @@
+import SwiftUI
+import SwiftData
+import PhotosUI
+import CoreLocation
+
+/// Add or edit a van cost. For fuel, a photo of the pump screen or receipt fills
+/// in total, litres and price; you always confirm before saving.
+struct VanEntryEditorView: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    let entry: VanEntry?
+
+    @State private var kind: VanEntryKind
+    @State private var date = Date.now
+    @State private var cost: Double = 0
+    @State private var odometer: Int?
+    @State private var litres: Double?
+    @State private var pricePerLitre: Double?
+    @State private var fullTank = true
+    @State private var title = ""
+    @State private var notes = ""
+    @State private var placeName = ""
+    @State private var coordinate: CLLocationCoordinate2D?
+    @State private var hasWofExpiry = true
+    @State private var wofExpiry = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
+    @State private var rucValidToKm: Int?
+    @State private var photoData: Data?
+
+    @State private var receiptItem: PhotosPickerItem?
+    @State private var odometerItem: PhotosPickerItem?
+    @State private var cameraTarget: CameraTarget?
+    @State private var scanning = false
+    @State private var scanMessage: String?
+    @State private var scanLooksRight = false
+    @State private var odometerMessage: String?
+    @State private var didLoad = false
+    @StateObject private var locator = LocationFetcher()
+
+    enum CameraTarget: String, Identifiable {
+        case receipt, odometer
+        var id: String { rawValue }
+    }
+
+    init(entry: VanEntry?, kind: VanEntryKind) {
+        self.entry = entry
+        _kind = State(initialValue: entry?.kind ?? kind)
+    }
+
+    private var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if kind == .fuel { scanSection }
+
+                Section {
+                    if entry == nil {
+                        Picker("Type", selection: $kind) {
+                            ForEach(VanEntryKind.allCases) { k in
+                                Label(k.label, systemImage: k.symbol).tag(k)
+                            }
+                        }
+                    }
+                    DatePicker("Date", selection: $date, displayedComponents: .date)
+                    if kind != .fuel {
+                        TextField(titlePlaceholder, text: $title)
+                    }
+                }
+
+                if kind == .fuel { fuelSection }
+
+                Section("Cost") {
+                    HStack {
+                        Text("NZ$").foregroundStyle(.secondary)
+                        TextField("0", value: $cost, format: .number.precision(.fractionLength(0...2)))
+                            .keyboardType(.decimalPad)
+                    }
+                }
+
+                Section {
+                    HStack {
+                        TextField("Odometer", value: $odometer, format: .number.grouping(.automatic))
+                            .keyboardType(.numberPad)
+                        Text("km").foregroundStyle(.secondary)
+                    }
+                    PhotosPicker(selection: $odometerItem, matching: .images) {
+                        Label("Read odometer from a photo", systemImage: "gauge.with.dots.needle.33percent")
+                    }
+                    if cameraAvailable {
+                        Button {
+                            cameraTarget = .odometer
+                        } label: {
+                            Label("Photograph the odometer", systemImage: "camera")
+                        }
+                    }
+                } header: {
+                    Text("Odometer")
+                } footer: {
+                    if let odometerMessage { Text(odometerMessage) }
+                    else if kind == .fuel { Text("Needed for L/100 km and cost per km.") }
+                }
+
+                if kind == .wof {
+                    Section("Warrant of fitness") {
+                        Toggle("Has an expiry date", isOn: $hasWofExpiry)
+                        if hasWofExpiry {
+                            DatePicker("Valid until", selection: $wofExpiry, displayedComponents: .date)
+                        }
+                    }
+                }
+
+                if kind == .ruc {
+                    Section {
+                        HStack {
+                            TextField("Valid to", value: $rucValidToKm, format: .number.grouping(.automatic))
+                                .keyboardType(.numberPad)
+                            Text("km").foregroundStyle(.secondary)
+                        }
+                    } header: {
+                        Text("RUC licence")
+                    } footer: {
+                        Text("The odometer reading printed on the licence.")
+                    }
+                }
+
+                Section("Where") {
+                    TextField(kind == .fuel ? "Station" : "Garage / place", text: $placeName)
+                    if let coordinate {
+                        LabeledContent("GPS", value: String(format: "%.4f, %.4f", coordinate.latitude, coordinate.longitude))
+                    }
+                }
+
+                if kind != .fuel {
+                    Section("Receipt") { photoRows }
+                }
+
+                Section("Notes") {
+                    TextField(kind == .service ? "Oil, filters, what was done…" : "Notes", text: $notes, axis: .vertical)
+                        .lineLimit(2...6)
+                }
+            }
+            .navigationTitle(entry == nil ? "New \(kind.label.lowercased())" : kind.label)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Save", action: save) }
+            }
+            .onAppear(perform: load)
+            .onChange(of: receiptItem) { _, item in
+                guard let item else { return }
+                Task { await loadReceipt(item) }
+            }
+            .onChange(of: odometerItem) { _, item in
+                guard let item else { return }
+                Task { await loadOdometer(item) }
+            }
+            .onChange(of: litres) { _, _ in fillCostIfEmpty() }
+            .onChange(of: pricePerLitre) { _, _ in fillCostIfEmpty() }
+            .fullScreenCover(item: $cameraTarget) { target in
+                CameraPicker { image in
+                    Task {
+                        switch target {
+                        case .receipt: await useReceipt(image, original: nil)
+                        case .odometer: await readOdometer(image)
+                        }
+                    }
+                }
+                .ignoresSafeArea()
+            }
+        }
+    }
+
+    // MARK: Sections
+
+    private var scanSection: some View {
+        Section {
+            if cameraAvailable {
+                Button {
+                    cameraTarget = .receipt
+                } label: {
+                    Label("Scan pump screen or receipt", systemImage: "camera.viewfinder")
+                        .font(.headline)
+                }
+            }
+            PhotosPicker(selection: $receiptItem, matching: .images) {
+                Label("Use a photo from the library", systemImage: "photo.on.rectangle")
+            }
+            if scanning {
+                HStack { ProgressView(); Text("Reading the numbers…") }
+            } else if let scanMessage {
+                Label(scanMessage, systemImage: scanLooksRight ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                    .foregroundStyle(scanLooksRight ? .green : .orange)
+                    .font(.footnote)
+            }
+            if let photoData, let image = UIImage(data: photoData) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: 180)
+                    .frame(maxWidth: .infinity)
+            }
+        } footer: {
+            Text("The numbers are read on the phone, no signal needed. Check them before saving. Receipts read more reliably than pump screens.")
+        }
+    }
+
+    private var fuelSection: some View {
+        Section("Fuel") {
+            HStack {
+                Text("Litres")
+                Spacer()
+                TextField("0.00", value: $litres, format: .number.precision(.fractionLength(0...2)))
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+            }
+            HStack {
+                Text("Price per litre")
+                Spacer()
+                TextField("0.000", value: $pricePerLitre, format: .number.precision(.fractionLength(0...3)))
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+            }
+            Toggle("Filled to the top", isOn: $fullTank)
+            if let check = consistencyNote {
+                Text(check).font(.footnote).foregroundStyle(.orange)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var photoRows: some View {
+        if let photoData, let image = UIImage(data: photoData) {
+            Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 180).frame(maxWidth: .infinity)
+        }
+        PhotosPicker(selection: $receiptItem, matching: .images) {
+            Label(photoData == nil ? "Add a photo" : "Replace photo", systemImage: "photo.on.rectangle")
+        }
+        if cameraAvailable {
+            Button { cameraTarget = .receipt } label: { Label("Take photo", systemImage: "camera") }
+        }
+        if photoData != nil {
+            Button("Remove photo", role: .destructive) { photoData = nil }
+        }
+    }
+
+    private var titlePlaceholder: String {
+        switch kind {
+        case .service: "e.g. Oil and filter change"
+        case .repair: "e.g. New brake pads"
+        case .wof: "e.g. WOF at VTNZ"
+        case .ruc: "e.g. 2,000 km RUC"
+        case .insurance: "e.g. Third party insurance"
+        default: "What was it?"
+        }
+    }
+
+    private var consistencyNote: String? {
+        guard let l = litres, let p = pricePerLitre, l > 0, p > 0, cost > 0 else { return nil }
+        let expected = l * p
+        guard abs(expected - cost) > max(0.06, cost * 0.01) else { return nil }
+        return "\(String(format: "%.2f", l)) L × \(String(format: "%.3f", p)) = \(expected.formatted(.currency(code: "NZD"))), not \(cost.formatted(.currency(code: "NZD"))). Worth a check."
+    }
+
+    // MARK: Actions
+
+    private func load() {
+        guard !didLoad else { return }
+        didLoad = true
+        if let entry {
+            date = entry.date
+            cost = entry.cost
+            odometer = entry.odometer
+            litres = entry.litres
+            pricePerLitre = entry.pricePerLitre
+            fullTank = entry.fullTank
+            title = entry.title
+            notes = entry.notes
+            placeName = entry.placeName
+            coordinate = entry.hasLocation ? CLLocationCoordinate2D(latitude: entry.latitude, longitude: entry.longitude) : nil
+            hasWofExpiry = entry.wofExpiry != nil
+            if let expiry = entry.wofExpiry { wofExpiry = expiry }
+            rucValidToKm = entry.rucValidToKm
+            photoData = entry.photoData
+        } else {
+            Task { await fetchLocation() }
+        }
+    }
+
+    private func fetchLocation() async {
+        guard let location = try? await locator.currentLocation() else { return }
+        coordinate = location.coordinate
+        if placeName.isEmpty, let name = await RegionResolver.resolve(location).placeName {
+            placeName = name
+        }
+    }
+
+    private func fillCostIfEmpty() {
+        if cost == 0, let l = litres, let p = pricePerLitre, l > 0, p > 0 {
+            cost = (l * p * 100).rounded() / 100
+        }
+    }
+
+    private func loadReceipt(_ item: PhotosPickerItem) async {
+        defer { receiptItem = nil }
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let image = UIImage(data: data) else { return }
+        await useReceipt(image, original: data)
+    }
+
+    private func useReceipt(_ image: UIImage, original: Data?) async {
+        photoData = ImageTools.downscaledJPEG(image)
+        if entry == nil, let original {
+            // A library photo carries when and where it was taken.
+            let metadata = PhotoMetadata(data: original)
+            if let taken = metadata.date { date = taken }
+            if let c = metadata.coordinate { coordinate = c }
+        }
+        guard kind == .fuel else { return }
+        scanning = true
+        defer { scanning = false }
+        let lines = (try? await TextScanner.lines(in: image)) ?? []
+        let reading = FuelTextParser.parse(lines: lines)
+        apply(reading)
+    }
+
+    private func apply(_ reading: FuelReading) {
+        if let t = reading.total { cost = t }
+        if let l = reading.litres { litres = l }
+        if let p = reading.pricePerLitre { pricePerLitre = p }
+        let found = [reading.total, reading.litres, reading.pricePerLitre].compactMap { $0 }.count
+        scanLooksRight = reading.consistent
+        switch (reading.consistent, found) {
+        case (true, _):
+            scanMessage = "Read total, litres and price, and they add up."
+        case (false, 0):
+            scanMessage = "Couldn't find the numbers. Try a closer photo without glare, or type them in."
+        default:
+            scanMessage = "Found \(found) of 3 numbers and they don't fully add up. Please check them."
+        }
+    }
+
+    private func loadOdometer(_ item: PhotosPickerItem) async {
+        defer { odometerItem = nil }
+        guard let data = try? await item.loadTransferable(type: Data.self),
+              let image = UIImage(data: data) else { return }
+        await readOdometer(image)
+    }
+
+    private func readOdometer(_ image: UIImage) async {
+        odometerMessage = "Reading the odometer…"
+        let lines = (try? await TextScanner.lines(in: image)) ?? []
+        if let km = FuelTextParser.odometer(lines: lines) {
+            odometer = km
+            odometerMessage = "Read \(km.formatted()) km from the photo. Check it's right."
+        } else {
+            odometerMessage = "Couldn't read the odometer. Type it in instead."
+        }
+    }
+
+    private func save() {
+        let target = entry ?? VanEntry()
+        target.kind = kind
+        target.date = date
+        target.cost = max(0, cost)
+        target.odometer = odometer
+        target.litres = kind == .fuel ? litres : nil
+        target.pricePerLitre = kind == .fuel ? pricePerLitre : nil
+        target.fullTank = kind == .fuel ? fullTank : false
+        target.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        target.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        target.placeName = placeName.trimmingCharacters(in: .whitespacesAndNewlines)
+        target.latitude = coordinate?.latitude ?? 0
+        target.longitude = coordinate?.longitude ?? 0
+        target.wofExpiry = (kind == .wof && hasWofExpiry) ? wofExpiry : nil
+        target.rucValidToKm = kind == .ruc ? rucValidToKm : nil
+        target.photoData = photoData
+        if entry == nil { context.insert(target) }
+        try? context.save()
+        dismiss()
+    }
+}

@@ -44,11 +44,14 @@ struct LogbookFile: Transferable {
     }
 
     @MainActor
-    static func make(from stays: [Stay], includePhotos: Bool) throws -> LogbookFile {
+    static func make(from stays: [Stay], vanEntries: [VanEntry] = [], includePhotos: Bool) throws -> LogbookFile {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        let envelope = LogbookEnvelope(stays: stays.map { StayRecord($0, includePhoto: includePhotos) })
+        let envelope = LogbookEnvelope(
+            stays: stays.map { StayRecord($0, includePhoto: includePhotos) },
+            vanEntries: vanEntries.map { VanEntryRecord($0, includePhoto: includePhotos) }
+        )
         return LogbookFile(data: try encoder.encode(envelope))
     }
 }
@@ -56,9 +59,69 @@ struct LogbookFile: Transferable {
 /// Top level of the export file.
 struct LogbookEnvelope: Codable {
     var app = "VanLogbook"
-    var version = 1
+    var version = 2
     var exportedAt = Date.now
     var stays: [StayRecord]
+    /// Added in version 2; missing in older files.
+    var vanEntries: [VanEntryRecord]? = nil
+}
+
+/// JSON shape for a van cost entry.
+struct VanEntryRecord: Codable {
+    var date: Date
+    var kind: String
+    var cost: Double
+    var currency = "NZD"
+    var odometer: Int?
+    var litres: Double?
+    var pricePerLitre: Double?
+    var fullTank: Bool
+    var title: String
+    var notes: String
+    var placeName: String
+    var latitude: Double?
+    var longitude: Double?
+    var wofExpiry: Date?
+    var rucValidToKm: Int?
+    var photoJPEGBase64: String?
+
+    init(_ e: VanEntry, includePhoto: Bool) {
+        date = e.date
+        kind = e.kindRaw
+        cost = e.cost
+        odometer = e.odometer
+        litres = e.litres
+        pricePerLitre = e.pricePerLitre
+        fullTank = e.fullTank
+        title = e.title
+        notes = e.notes
+        placeName = e.placeName
+        latitude = e.hasLocation ? e.latitude : nil
+        longitude = e.hasLocation ? e.longitude : nil
+        wofExpiry = e.wofExpiry
+        rucValidToKm = e.rucValidToKm
+        photoJPEGBase64 = includePhoto ? e.photoData?.base64EncodedString() : nil
+    }
+
+    func makeEntry() -> VanEntry {
+        VanEntry(
+            date: date,
+            kind: VanEntryKind(rawValue: kind) ?? .other,
+            cost: cost,
+            odometer: odometer,
+            litres: litres,
+            pricePerLitre: pricePerLitre,
+            fullTank: fullTank,
+            title: title,
+            notes: notes,
+            placeName: placeName,
+            latitude: latitude ?? 0,
+            longitude: longitude ?? 0,
+            wofExpiry: wofExpiry,
+            rucValidToKm: rucValidToKm,
+            photoData: photoJPEGBase64.flatMap { Data(base64Encoded: $0) }
+        )
+    }
 }
 
 extension StayRecord {
@@ -110,8 +173,26 @@ enum LogbookImport {
             seen.insert(k)
             summary.added += 1
         }
+
+        let existingVan = try context.fetch(FetchDescriptor<VanEntry>())
+        var seenVan = Set(existingVan.map { vanKey(date: $0.date, kind: $0.kindRaw, cost: $0.cost, odometer: $0.odometer) })
+        for record in envelope.vanEntries ?? [] {
+            let k = vanKey(date: record.date, kind: record.kind, cost: record.cost, odometer: record.odometer)
+            if seenVan.contains(k) {
+                summary.skipped += 1
+                continue
+            }
+            context.insert(record.makeEntry())
+            seenVan.insert(k)
+            summary.added += 1
+        }
         try context.save()
         return summary
+    }
+
+    private static func vanKey(date: Date, kind: String, cost: Double, odometer: Int?) -> String {
+        let day = Calendar.current.startOfDay(for: date).timeIntervalSince1970
+        return String(format: "%.0f|%.2f|", day, cost) + "\(kind)|\(odometer ?? -1)"
     }
 
     private static func key(date: Date, latitude: Double, longitude: Double, name: String) -> String {

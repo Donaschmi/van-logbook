@@ -4,6 +4,7 @@ import Charts
 
 struct SpendView: View {
     @Query(sort: \Stay.date) private var stays: [Stay]
+    @Query(sort: \VanEntry.date) private var vanEntries: [VanEntry]
     @State private var range: SpendRange = .all
 
     enum SpendRange: String, CaseIterable, Identifiable {
@@ -20,33 +21,51 @@ struct SpendView: View {
 
     struct DayTotal: Identifiable {
         let day: Date
+        let category: String
         let total: Double
-        var id: Date { day }
+        var id: String { "\(day.timeIntervalSince1970)-\(category)" }
     }
 
     struct GroupTotal: Identifiable {
         let name: String
         let total: Double
         let nights: Int
+        var unit = "night"
+        var unitPlural: String { unit == "entry" ? "entries" : unit + "s" }
         var id: String { name }
         var average: Double { nights == 0 ? 0 : total / Double(nights) }
     }
 
-    private var filtered: [Stay] {
-        guard let days = range.days else { return stays }
+    private var cutoff: Date {
+        guard let days = range.days else { return .distantPast }
         let calendar = Calendar.current
-        let cutoff = calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: .now)) ?? .distantPast
-        return stays.filter { $0.date >= cutoff }
+        return calendar.date(byAdding: .day, value: -(days - 1), to: calendar.startOfDay(for: .now)) ?? .distantPast
     }
 
+    private var filtered: [Stay] { stays.filter { $0.date >= cutoff } }
+    private var filteredVan: [VanEntry] { vanEntries.filter { $0.date >= cutoff } }
+
     private var total: Double { filtered.reduce(0) { $0 + $1.cost } }
+    private var vanTotal: Double { filteredVan.reduce(0) { $0 + $1.cost } }
+    private var averagePerDay: Double {
+        let days = Set(filtered.map(\.day)).union(filteredVan.map(\.day)).count
+        return days == 0 ? 0 : (total + vanTotal) / Double(days)
+    }
     private var averagePerNight: Double { filtered.isEmpty ? 0 : total / Double(filtered.count) }
     private var freeNights: Int { filtered.filter { $0.cost == 0 }.count }
 
     private var dayTotals: [DayTotal] {
-        Dictionary(grouping: filtered, by: \.day)
-            .map { DayTotal(day: $0.key, total: $0.value.reduce(0) { $0 + $1.cost }) }
-            .sorted { $0.day < $1.day }
+        let nights = Dictionary(grouping: filtered, by: \.day)
+            .map { DayTotal(day: $0.key, category: "Nights", total: $0.value.reduce(0) { $0 + $1.cost }) }
+        let van = Dictionary(grouping: filteredVan, by: \.day)
+            .map { DayTotal(day: $0.key, category: "Van", total: $0.value.reduce(0) { $0 + $1.cost }) }
+        return (nights + van).sorted { $0.day < $1.day }
+    }
+
+    private var vanGroups: [GroupTotal] {
+        Dictionary(grouping: filteredVan) { $0.kind.label }
+            .map { GroupTotal(name: $0.key, total: $0.value.reduce(0) { $0 + $1.cost }, nights: $0.value.count, unit: "entry") }
+            .sorted { $0.total == $1.total ? $0.name < $1.name : $0.total > $1.total }
     }
 
     private func totals(by key: (Stay) -> String) -> [GroupTotal] {
@@ -58,10 +77,10 @@ struct SpendView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if stays.isEmpty {
+                if stays.isEmpty && vanEntries.isEmpty {
                     ContentUnavailableView("No spending yet",
                                            systemImage: "chart.bar",
-                                           description: Text("Costs from the nights you log show up here."))
+                                           description: Text("Costs from the nights and van expenses you log show up here."))
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
@@ -71,12 +90,17 @@ struct SpendView: View {
                             .pickerStyle(.segmented)
 
                             summary
-                            if filtered.isEmpty {
-                                Text("No nights in this range.").foregroundStyle(.secondary).padding()
+                            if filtered.isEmpty && filteredVan.isEmpty {
+                                Text("Nothing logged in this range.").foregroundStyle(.secondary).padding()
                             } else {
                                 dailyCard
-                                groupCard(title: "By region", groups: totals { $0.regionOrUnknown })
-                                groupCard(title: "By type of spot", groups: totals { $0.campType.label })
+                                if !filtered.isEmpty {
+                                    groupCard(title: "Nights by region", groups: totals { $0.regionOrUnknown })
+                                    groupCard(title: "Nights by type of spot", groups: totals { $0.campType.label })
+                                }
+                                if !filteredVan.isEmpty {
+                                    groupCard(title: "Van costs", groups: vanGroups)
+                                }
                             }
                         }
                         .padding()
@@ -90,10 +114,12 @@ struct SpendView: View {
 
     private var summary: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-            StatTile(title: "Total", value: total.formatted(.currency(code: "NZD")))
+            StatTile(title: "Total", value: (total + vanTotal).formatted(.currency(code: "NZD")))
+            StatTile(title: "Per day", value: averagePerDay.formatted(.currency(code: "NZD")))
+            StatTile(title: "Nights", value: total.formatted(.currency(code: "NZD")))
+            StatTile(title: "Van", value: vanTotal.formatted(.currency(code: "NZD")))
             StatTile(title: "Per night", value: averagePerNight.formatted(.currency(code: "NZD")))
-            StatTile(title: "Nights", value: "\(filtered.count)")
-            StatTile(title: "Free nights", value: "\(freeNights)")
+            StatTile(title: "Free nights", value: "\(freeNights) of \(filtered.count)")
         }
     }
 
@@ -105,18 +131,19 @@ struct SpendView: View {
                         x: .value("Day", day.day, unit: .day),
                         y: .value("NZ$", day.total)
                     )
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(by: .value("Category", day.category))
                 }
-                if averagePerNight > 0 {
-                    RuleMark(y: .value("Average", averagePerNight))
+                if averagePerDay > 0 {
+                    RuleMark(y: .value("Average", averagePerDay))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                         .foregroundStyle(.secondary)
                         .annotation(position: .top, alignment: .leading) {
-                            Text("avg \(averagePerNight.formatted(.currency(code: "NZD")))")
+                            Text("avg \(averagePerDay.formatted(.currency(code: "NZD"))) / day")
                                 .font(.caption2).foregroundStyle(.secondary)
                         }
                 }
             }
+            .chartForegroundStyleScale(["Nights": Color.accentColor, "Van": Color.orange])
             .chartYAxis { AxisMarks(position: .leading) }
             .frame(height: 200)
         }
@@ -142,7 +169,7 @@ struct SpendView: View {
                     HStack {
                         Text(group.name)
                         Spacer()
-                        Text("\(group.nights) night\(group.nights == 1 ? "" : "s") · avg \(Money.nzd(group.average))")
+                        Text("\(group.nights) \(group.nights == 1 ? group.unit : group.unitPlural) · avg \(Money.nzd(group.average))")
                             .foregroundStyle(.secondary)
                     }
                     .font(.footnote)

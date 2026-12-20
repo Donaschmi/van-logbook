@@ -66,7 +66,8 @@ final class AutoBackup: ObservableObject {
         do {
             let context = ModelContext(container)
             let stays = try context.fetch(FetchDescriptor<Stay>(sortBy: [SortDescriptor(\.date)]))
-            let data = try LogbookFile.make(from: stays, includePhotos: true).data
+            let vanEntries = try context.fetch(FetchDescriptor<VanEntry>(sortBy: [SortDescriptor(\.date)]))
+            let data = try LogbookFile.make(from: stays, vanEntries: vanEntries, includePhotos: true).data
             let target = folder.appendingPathComponent(Self.fileName)
             try await Task.detached(priority: .utility) {
                 try Self.write(data, to: target, in: folder)

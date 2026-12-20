@@ -1,0 +1,203 @@
+import SwiftUI
+import SwiftData
+
+/// The L300: fuel, services, repairs, running costs and reminders.
+struct VanView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \VanEntry.date, order: .reverse) private var entries: [VanEntry]
+    @AppStorage("serviceIntervalKm") private var serviceIntervalKm = 5000
+    @AppStorage("serviceIntervalMonths") private var serviceIntervalMonths = 6
+    @State private var newKind: VanEntryKind?
+    @State private var editing: VanEntry?
+    @State private var showSettings = false
+
+    private var stats: VanStats { VanStats(entries) }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if entries.isEmpty {
+                    ContentUnavailableView {
+                        Label("No van costs yet", systemImage: "fuelpump")
+                    } description: {
+                        Text("Snap the pump screen or receipt after filling up, or log a service, WOF or RUC.")
+                    } actions: {
+                        Button("Scan a fuel receipt") { newKind = .fuel }
+                            .buttonStyle(.borderedProminent)
+                    }
+                    .listRowBackground(Color.clear)
+                } else {
+                    Section { dashboard }
+                    Section("Reminders") { reminderRows }
+                    Section("History") {
+                        ForEach(entries) { entry in
+                            Button { editing = entry } label: { VanEntryRow(entry: entry) }
+                                .foregroundStyle(.primary)
+                        }
+                        .onDelete(perform: delete)
+                    }
+                }
+            }
+            .navigationTitle("Van")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showSettings = true } label: { Label("Service interval", systemImage: "gearshape") }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Button { newKind = .fuel } label: { Label("Fuel", systemImage: VanEntryKind.fuel.symbol) }
+                        Divider()
+                        ForEach(VanEntryKind.allCases.filter { $0 != .fuel }) { kind in
+                            Button { newKind = kind } label: { Label(kind.label, systemImage: kind.symbol) }
+                        }
+                    } label: {
+                        Label("Add", systemImage: "plus")
+                    }
+                }
+            }
+            .sheet(item: $newKind) { kind in VanEntryEditorView(entry: nil, kind: kind) }
+            .sheet(item: $editing) { entry in VanEntryEditorView(entry: entry, kind: entry.kind) }
+            .sheet(isPresented: $showSettings) { settings }
+            .task(id: reminderKey) {
+                await Reminders.refresh(wofExpiry: stats.wofExpiry,
+                                        nextServiceDate: stats.nextServiceDate(months: serviceIntervalMonths))
+            }
+        }
+    }
+
+    private var reminderKey: String {
+        "\(stats.wofExpiry?.timeIntervalSince1970 ?? 0)|\(stats.nextServiceDate(months: serviceIntervalMonths)?.timeIntervalSince1970 ?? 0)"
+    }
+
+    private var dashboard: some View {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 14) {
+            Metric(title: "Odometer", value: stats.currentOdometer.map { "\($0.formatted()) km" } ?? "–")
+            Metric(title: "Fuel use", value: stats.litresPer100km.map { String(format: "%.1f L/100 km", $0) } ?? "–")
+            Metric(title: "Running cost", value: stats.costPerKm.map { String(format: "$%.2f / km", $0) } ?? "–")
+            Metric(title: "Fuel cost", value: stats.fuelCostPerKm.map { String(format: "$%.2f / km", $0) } ?? "–")
+            Metric(title: "Spent on the van", value: stats.total.formatted(.currency(code: "NZD")))
+            Metric(title: "Of which fuel", value: stats.fuelTotal.formatted(.currency(code: "NZD")))
+        }
+        .padding(.vertical, 6)
+    }
+
+    @ViewBuilder
+    private var reminderRows: some View {
+        let odo = stats.currentOdometer
+        if let next = stats.nextServiceKm(interval: serviceIntervalKm) {
+            let left = odo.map { next - $0 }
+            ReminderRow(symbol: "wrench.and.screwdriver.fill",
+                        title: "Service at \(next.formatted()) km",
+                        detail: left.map { $0 >= 0 ? "\($0.formatted()) km to go" : "Overdue by \((-$0).formatted()) km" },
+                        urgent: (left ?? .max) < 500)
+        }
+        if let due = stats.nextServiceDate(months: serviceIntervalMonths) {
+            ReminderRow(symbol: "calendar",
+                        title: "Service by \(due.formatted(date: .abbreviated, time: .omitted))",
+                        detail: due.formatted(.relative(presentation: .named)),
+                        urgent: due.timeIntervalSinceNow < 14 * 86_400)
+        }
+        if let wof = stats.wofExpiry {
+            ReminderRow(symbol: "checkmark.seal.fill",
+                        title: "WOF until \(wof.formatted(date: .abbreviated, time: .omitted))",
+                        detail: wof.formatted(.relative(presentation: .named)),
+                        urgent: wof.timeIntervalSinceNow < 30 * 86_400)
+        }
+        if let ruc = stats.rucValidToKm {
+            let left = odo.map { ruc - $0 }
+            ReminderRow(symbol: "road.lanes",
+                        title: "RUC paid to \(ruc.formatted()) km",
+                        detail: left.map { $0 >= 0 ? "\($0.formatted()) km left" : "Expired \((-$0).formatted()) km ago" },
+                        urgent: (left ?? .max) < 500)
+        }
+        if stats.lastService == nil && stats.wofExpiry == nil && stats.rucValidToKm == nil {
+            Text("Log a service, WOF or RUC licence and the next due dates show up here.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private var settings: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Stepper("Every \(serviceIntervalKm.formatted()) km", value: $serviceIntervalKm, in: 1000...30000, step: 500)
+                    Stepper("Or every \(serviceIntervalMonths) months", value: $serviceIntervalMonths, in: 1...24)
+                } header: {
+                    Text("Service interval")
+                } footer: {
+                    Text("Counted from the last service you logged. Older diesels like the L300 often do oil changes every 5,000 km.")
+                }
+            }
+            .navigationTitle("Reminders")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showSettings = false } } }
+        }
+        .presentationDetents([.medium])
+    }
+
+    private func delete(at offsets: IndexSet) {
+        for index in offsets { context.delete(entries[index]) }
+        try? context.save()
+    }
+}
+
+private struct Metric: View {
+    let title: String
+    let value: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(value).font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+        }
+    }
+}
+
+private struct ReminderRow: View {
+    let symbol: String
+    let title: String
+    let detail: String?
+    let urgent: Bool
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .foregroundStyle(urgent ? .red : .accentColor)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                if let detail {
+                    Text(detail).font(.caption).foregroundStyle(urgent ? .red : .secondary)
+                }
+            }
+        }
+    }
+}
+
+struct VanEntryRow: View {
+    let entry: VanEntry
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: entry.kind.symbol)
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(entry.kind.color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.displayTitle).font(.body).lineLimit(1)
+                Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            Text(entry.cost.formatted(.currency(code: "NZD")))
+                .font(.subheadline.monospacedDigit())
+        }
+    }
+
+    private var subtitle: String {
+        var parts = [entry.date.formatted(.dateTime.day().month())]
+        if entry.kind == .fuel, let p = entry.pricePerLitre { parts.append(String(format: "$%.3f/L", p)) }
+        if let odo = entry.odometer { parts.append("\(odo.formatted()) km") }
+        if !entry.placeName.isEmpty { parts.append(entry.placeName) }
+        return parts.joined(separator: " · ")
+    }
+}

@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct ExportView: View {
     let stays: [Stay]
     @Environment(\.modelContext) private var context
+    @Query(sort: \VanEntry.date) private var vanEntries: [VanEntry]
     @Environment(\.dismiss) private var dismiss
     @State private var includePhotos = true
     @State private var file: LogbookFile?
@@ -22,11 +23,11 @@ struct ExportView: View {
             Form {
                 autoBackupSection
 
-                if !stays.isEmpty {
+                if !stays.isEmpty || !vanEntries.isEmpty {
                     Section {
                         Toggle("Include photos", isOn: $includePhotos)
                         if let file {
-                            ShareLink(item: file, preview: SharePreview("Van logbook (\(stays.count) nights)")) {
+                            ShareLink(item: file, preview: SharePreview("Van logbook (\(stays.count) nights, \(vanEntries.count) van costs)")) {
                                 Label("Share \(ByteCountFormatter.string(fromByteCount: Int64(file.data.count), countStyle: .file)) file",
                                       systemImage: "square.and.arrow.up")
                             }
@@ -124,9 +125,9 @@ struct ExportView: View {
     }
 
     private func build() {
-        guard !stays.isEmpty else { return }
+        guard !stays.isEmpty || !vanEntries.isEmpty else { return }
         do {
-            file = try LogbookFile.make(from: stays, includePhotos: includePhotos)
+            file = try LogbookFile.make(from: stays, vanEntries: vanEntries, includePhotos: includePhotos)
             errorMessage = nil
         } catch {
             file = nil
@@ -137,7 +138,7 @@ struct ExportView: View {
     private func restore(from url: URL) {
         do {
             let summary = try LogbookImport.restore(from: url, into: context)
-            importMessage = "Restored \(summary.added) night\(summary.added == 1 ? "" : "s")"
+            importMessage = "Restored \(summary.added) item\(summary.added == 1 ? "" : "s")"
                 + (summary.skipped > 0 ? ", skipped \(summary.skipped) already in your logbook." : ".")
         } catch is DecodingError {
             importMessage = "That file isn't a Van Logbook export."
