@@ -33,7 +33,7 @@ struct StayDetailView: View {
 
             Section {
                 LabeledContent("Night of", value: stay.date.formatted(date: .complete, time: .omitted))
-                LabeledContent("Region", value: stay.region.isEmpty ? "Not set" : stay.region)
+                LabeledContent("Region", value: stay.region.isEmpty ? String(localized: "Not set") : stay.region)
                 LabeledContent("Type", value: stay.campType.label)
                 LabeledContent("Cost", value: Money.nzd(stay.cost))
                 if stay.rating > 0 {

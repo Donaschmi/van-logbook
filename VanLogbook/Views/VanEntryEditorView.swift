@@ -124,7 +124,7 @@ struct VanEntryEditorView: View {
                 }
 
                 Section("Where") {
-                    TextField(kind == .fuel ? "Station" : "Garage / place", text: $placeName)
+                    TextField(kind == .fuel ? String(localized: "Station") : String(localized: "Garage / place"), text: $placeName)
                     if let coordinate {
                         LabeledContent("GPS", value: String(format: "%.4f, %.4f", coordinate.latitude, coordinate.longitude))
                     }
@@ -135,11 +135,11 @@ struct VanEntryEditorView: View {
                 }
 
                 Section("Notes") {
-                    TextField(kind == .service ? "Oil, filters, what was done…" : "Notes", text: $notes, axis: .vertical)
+                    TextField(kind == .service ? String(localized: "Oil, filters, what was done…") : String(localized: "Notes"), text: $notes, axis: .vertical)
                         .lineLimit(2...6)
                 }
             }
-            .navigationTitle(entry == nil ? "New \(kind.label.lowercased())" : kind.label)
+            .navigationTitle(kind.label)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -245,12 +245,12 @@ struct VanEntryEditorView: View {
 
     private var titlePlaceholder: String {
         switch kind {
-        case .service: "e.g. Oil and filter change"
-        case .repair: "e.g. New brake pads"
-        case .wof: "e.g. WOF at VTNZ"
-        case .ruc: "e.g. 2,000 km RUC"
-        case .insurance: "e.g. Third party insurance"
-        default: "What was it?"
+        case .service: String(localized: "e.g. Oil and filter change")
+        case .repair: String(localized: "e.g. New brake pads")
+        case .wof: String(localized: "e.g. WOF at VTNZ")
+        case .ruc: String(localized: "e.g. 2,000 km RUC")
+        case .insurance: String(localized: "e.g. Third party insurance")
+        default: String(localized: "What was it?")
         }
     }
 
@@ -258,7 +258,9 @@ struct VanEntryEditorView: View {
         guard let l = litres, let p = pricePerLitre, l > 0, p > 0, cost > 0 else { return nil }
         let expected = l * p
         guard abs(expected - cost) > max(0.06, cost * 0.01) else { return nil }
-        return "\(String(format: "%.2f", l)) L × \(String(format: "%.3f", p)) = \(expected.formatted(.currency(code: "NZD"))), not \(cost.formatted(.currency(code: "NZD"))). Worth a check."
+        let litresText = l.formatted(.number.precision(.fractionLength(2)))
+        let priceText = p.formatted(.number.precision(.fractionLength(3)))
+        return String(localized: "\(litresText) L × \(priceText) = \(expected.formatted(.currency(code: "NZD"))), not \(cost.formatted(.currency(code: "NZD"))). Worth a check.")
     }
 
     // MARK: Actions
@@ -331,11 +333,11 @@ struct VanEntryEditorView: View {
         scanLooksRight = reading.consistent
         switch (reading.consistent, found) {
         case (true, _):
-            scanMessage = "Read total, litres and price, and they add up."
+            scanMessage = String(localized: "Read total, litres and price, and they add up.")
         case (false, 0):
-            scanMessage = "Couldn't find the numbers. Try a closer photo without glare, or type them in."
+            scanMessage = String(localized: "Couldn't find the numbers. Try a closer photo without glare, or type them in.")
         default:
-            scanMessage = "Found \(found) of 3 numbers and they don't fully add up. Please check them."
+            scanMessage = String(localized: "Found \(found) of 3 numbers and they don't fully add up. Please check them.")
         }
     }
 
@@ -347,13 +349,13 @@ struct VanEntryEditorView: View {
     }
 
     private func readOdometer(_ image: UIImage) async {
-        odometerMessage = "Reading the odometer…"
+        odometerMessage = String(localized: "Reading the odometer…")
         let lines = (try? await TextScanner.lines(in: image)) ?? []
         if let km = FuelTextParser.odometer(lines: lines) {
             odometer = km
-            odometerMessage = "Read \(km.formatted()) km from the photo. Check it's right."
+            odometerMessage = String(localized: "Read \(km.formatted()) km from the photo. Check it's right.")
         } else {
-            odometerMessage = "Couldn't read the odometer. Type it in instead."
+            odometerMessage = String(localized: "Couldn't read the odometer. Type it in instead.")
         }
     }
 

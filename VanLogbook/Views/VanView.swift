@@ -65,6 +65,10 @@ struct VanView: View {
         }
     }
 
+    private func perKm(_ value: Double) -> String {
+        value.formatted(.currency(code: "NZD").precision(.fractionLength(2))) + "/km"
+    }
+
     private var reminderKey: String {
         "\(stats.wofExpiry?.timeIntervalSince1970 ?? 0)|\(stats.nextServiceDate(months: serviceIntervalMonths)?.timeIntervalSince1970 ?? 0)"
     }
@@ -72,9 +76,9 @@ struct VanView: View {
     private var dashboard: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 14) {
             Metric(title: "Odometer", value: stats.currentOdometer.map { "\($0.formatted()) km" } ?? "–")
-            Metric(title: "Fuel use", value: stats.litresPer100km.map { String(format: "%.1f L/100 km", $0) } ?? "–")
-            Metric(title: "Running cost", value: stats.costPerKm.map { String(format: "$%.2f / km", $0) } ?? "–")
-            Metric(title: "Fuel cost", value: stats.fuelCostPerKm.map { String(format: "$%.2f / km", $0) } ?? "–")
+            Metric(title: "Fuel use", value: stats.litresPer100km.map { $0.formatted(.number.precision(.fractionLength(1))) + " L/100 km" } ?? "–")
+            Metric(title: "Running cost", value: stats.costPerKm.map { perKm($0) } ?? "–")
+            Metric(title: "Fuel cost", value: stats.fuelCostPerKm.map { perKm($0) } ?? "–")
             Metric(title: "Spent on the van", value: stats.total.formatted(.currency(code: "NZD")))
             Metric(title: "Of which fuel", value: stats.fuelTotal.formatted(.currency(code: "NZD")))
         }
@@ -87,27 +91,27 @@ struct VanView: View {
         if let next = stats.nextServiceKm(interval: serviceIntervalKm) {
             let left = odo.map { next - $0 }
             ReminderRow(symbol: "wrench.and.screwdriver.fill",
-                        title: "Service at \(next.formatted()) km",
-                        detail: left.map { $0 >= 0 ? "\($0.formatted()) km to go" : "Overdue by \((-$0).formatted()) km" },
+                        title: String(localized: "Service at \(next.formatted()) km"),
+                        detail: left.map { $0 >= 0 ? String(localized: "\($0.formatted()) km to go") : String(localized: "Overdue by \((-$0).formatted()) km") },
                         urgent: (left ?? .max) < 500)
         }
         if let due = stats.nextServiceDate(months: serviceIntervalMonths) {
             ReminderRow(symbol: "calendar",
-                        title: "Service by \(due.formatted(date: .abbreviated, time: .omitted))",
+                        title: String(localized: "Service by \(due.formatted(date: .abbreviated, time: .omitted))"),
                         detail: due.formatted(.relative(presentation: .named)),
                         urgent: due.timeIntervalSinceNow < 14 * 86_400)
         }
         if let wof = stats.wofExpiry {
             ReminderRow(symbol: "checkmark.seal.fill",
-                        title: "WOF until \(wof.formatted(date: .abbreviated, time: .omitted))",
+                        title: String(localized: "WOF until \(wof.formatted(date: .abbreviated, time: .omitted))"),
                         detail: wof.formatted(.relative(presentation: .named)),
                         urgent: wof.timeIntervalSinceNow < 30 * 86_400)
         }
         if let ruc = stats.rucValidToKm {
             let left = odo.map { ruc - $0 }
             ReminderRow(symbol: "road.lanes",
-                        title: "RUC paid to \(ruc.formatted()) km",
-                        detail: left.map { $0 >= 0 ? "\($0.formatted()) km left" : "Expired \((-$0).formatted()) km ago" },
+                        title: String(localized: "RUC paid to \(ruc.formatted()) km"),
+                        detail: left.map { $0 >= 0 ? String(localized: "\($0.formatted()) km left") : String(localized: "Expired \((-$0).formatted()) km ago") },
                         urgent: (left ?? .max) < 500)
         }
         if stats.lastService == nil && stats.wofExpiry == nil && stats.rucValidToKm == nil {
@@ -142,7 +146,7 @@ struct VanView: View {
 }
 
 private struct Metric: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
 
     var body: some View {

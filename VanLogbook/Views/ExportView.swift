@@ -82,7 +82,7 @@ struct ExportView: View {
                 case .success(let url):
                     restore(from: url)
                 case .failure(let error):
-                    importMessage = "Couldn't open that: \(error.localizedDescription)"
+                    importMessage = String(localized: "Couldn't open that: \(error.localizedDescription)")
                 }
             }
         }
@@ -138,12 +138,13 @@ struct ExportView: View {
     private func restore(from url: URL) {
         do {
             let summary = try LogbookImport.restore(from: url, into: context)
-            importMessage = "Restored \(summary.added) item\(summary.added == 1 ? "" : "s")"
-                + (summary.skipped > 0 ? ", skipped \(summary.skipped) already in your logbook." : ".")
+            importMessage = summary.skipped > 0
+                ? String(localized: "Added \(summary.added), skipped \(summary.skipped) already in your logbook.")
+                : String(localized: "Added \(summary.added) to your logbook.")
         } catch is DecodingError {
-            importMessage = "That file isn't a Van Logbook export."
+            importMessage = String(localized: "That file isn't a Van Logbook export.")
         } catch {
-            importMessage = "Restore failed: \(error.localizedDescription)"
+            importMessage = String(localized: "Restore failed: \(error.localizedDescription)")
         }
     }
 }

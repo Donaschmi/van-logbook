@@ -88,13 +88,13 @@ enum VanEntryKind: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
-        case .fuel: "Fuel"
-        case .service: "Service"
-        case .repair: "Repair / parts"
-        case .wof: "WOF"
-        case .ruc: "Road user charges"
-        case .insurance: "Insurance & rego"
-        case .other: "Other"
+        case .fuel: String(localized: "Fuel")
+        case .service: String(localized: "Service")
+        case .repair: String(localized: "Repair / parts")
+        case .wof: String(localized: "WOF")
+        case .ruc: String(localized: "Road user charges")
+        case .insurance: String(localized: "Insurance & rego")
+        case .other: String(localized: "Other")
         }
     }
 

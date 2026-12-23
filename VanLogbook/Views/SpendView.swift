@@ -7,9 +7,19 @@ struct SpendView: View {
     @Query(sort: \VanEntry.date) private var vanEntries: [VanEntry]
     @State private var range: SpendRange = .all
 
+    private static let nightsSeries = String(localized: "Nights")
+    private static let vanSeries = String(localized: "Van")
+
     enum SpendRange: String, CaseIterable, Identifiable {
         case week = "7 days", month = "30 days", all = "All"
         var id: String { rawValue }
+        var label: String {
+            switch self {
+            case .week: String(localized: "7 days")
+            case .month: String(localized: "30 days")
+            case .all: String(localized: "All")
+            }
+        }
         var days: Int? {
             switch self {
             case .week: 7
@@ -30,8 +40,8 @@ struct SpendView: View {
         let name: String
         let total: Double
         let nights: Int
-        var unit = "night"
-        var unitPlural: String { unit == "entry" ? "entries" : unit + "s" }
+        var isVan = false
+        var countText: String { isVan ? Counted.entries(nights) : Counted.nights(nights) }
         var id: String { name }
         var average: Double { nights == 0 ? 0 : total / Double(nights) }
     }
@@ -56,15 +66,15 @@ struct SpendView: View {
 
     private var dayTotals: [DayTotal] {
         let nights = Dictionary(grouping: filtered, by: \.day)
-            .map { DayTotal(day: $0.key, category: "Nights", total: $0.value.reduce(0) { $0 + $1.cost }) }
+            .map { DayTotal(day: $0.key, category: Self.nightsSeries, total: $0.value.reduce(0) { $0 + $1.cost }) }
         let van = Dictionary(grouping: filteredVan, by: \.day)
-            .map { DayTotal(day: $0.key, category: "Van", total: $0.value.reduce(0) { $0 + $1.cost }) }
+            .map { DayTotal(day: $0.key, category: Self.vanSeries, total: $0.value.reduce(0) { $0 + $1.cost }) }
         return (nights + van).sorted { $0.day < $1.day }
     }
 
     private var vanGroups: [GroupTotal] {
         Dictionary(grouping: filteredVan) { $0.kind.label }
-            .map { GroupTotal(name: $0.key, total: $0.value.reduce(0) { $0 + $1.cost }, nights: $0.value.count, unit: "entry") }
+            .map { GroupTotal(name: $0.key, total: $0.value.reduce(0) { $0 + $1.cost }, nights: $0.value.count, isVan: true) }
             .sorted { $0.total == $1.total ? $0.name < $1.name : $0.total > $1.total }
     }
 
@@ -85,7 +95,7 @@ struct SpendView: View {
                     ScrollView {
                         VStack(spacing: 16) {
                             Picker("Range", selection: $range) {
-                                ForEach(SpendRange.allCases) { Text($0.rawValue).tag($0) }
+                                ForEach(SpendRange.allCases) { Text($0.label).tag($0) }
                             }
                             .pickerStyle(.segmented)
 
@@ -143,13 +153,13 @@ struct SpendView: View {
                         }
                 }
             }
-            .chartForegroundStyleScale(["Nights": Color.accentColor, "Van": Color.orange])
+            .chartForegroundStyleScale([Self.nightsSeries: Color.accentColor, Self.vanSeries: Color.orange])
             .chartYAxis { AxisMarks(position: .leading) }
             .frame(height: 200)
         }
     }
 
-    private func groupCard(title: String, groups: [GroupTotal]) -> some View {
+    private func groupCard(title: LocalizedStringKey, groups: [GroupTotal]) -> some View {
         Card(title: title) {
             Chart(groups) { group in
                 BarMark(
@@ -169,7 +179,7 @@ struct SpendView: View {
                     HStack {
                         Text(group.name)
                         Spacer()
-                        Text("\(group.nights) \(group.nights == 1 ? group.unit : group.unitPlural) · avg \(Money.nzd(group.average))")
+                        Text("\(group.countText) · avg \(Money.nzd(group.average))")
                             .foregroundStyle(.secondary)
                     }
                     .font(.footnote)
@@ -181,7 +191,7 @@ struct SpendView: View {
 }
 
 private struct StatTile: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
 
     var body: some View {
@@ -197,7 +207,7 @@ private struct StatTile: View {
 }
 
 private struct Card<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder var content: Content
 
     var body: some View {

@@ -8,7 +8,7 @@ final class LocationFetcher: NSObject, ObservableObject, CLLocationManagerDelega
     enum LocationError: LocalizedError {
         case denied
         var errorDescription: String? {
-            "Location access is off. Turn it on in Settings › Van Logbook › Location."
+            String(localized: "Location access is off. Turn it on in Settings › Van Logbook › Location.")
         }
     }
 

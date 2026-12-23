@@ -63,11 +63,11 @@ final class Stay {
         set { facilitiesRaw = newValue.map(\.rawValue).sorted() }
     }
 
-    var displayName: String { placeName.isEmpty ? "Unnamed spot" : placeName }
+    var displayName: String { placeName.isEmpty ? String(localized: "Unnamed spot") : placeName }
 
     var day: Date { Calendar.current.startOfDay(for: date) }
 
-    var regionOrUnknown: String { region.isEmpty ? "Unknown" : region }
+    var regionOrUnknown: String { region.isEmpty ? String(localized: "Unknown") : region }
 }
 
 enum CampType: String, CaseIterable, Identifiable, Codable {
@@ -77,11 +77,11 @@ enum CampType: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
-        case .freedom: "Freedom camping"
-        case .doc: "DOC campsite"
-        case .holidayPark: "Holiday park"
-        case .privateLand: "Private / farm stay"
-        case .other: "Other"
+        case .freedom: String(localized: "Freedom camping")
+        case .doc: String(localized: "DOC campsite")
+        case .holidayPark: String(localized: "Holiday park")
+        case .privateLand: String(localized: "Private / farm stay")
+        case .other: String(localized: "Other")
         }
     }
 
@@ -103,16 +103,16 @@ enum Facility: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
-        case .toilet: "Toilet"
-        case .shower: "Shower"
-        case .drinkingWater: "Water"
-        case .dumpStation: "Dump station"
-        case .power: "Power"
-        case .wifi: "Wi-Fi"
-        case .kitchen: "Kitchen"
-        case .laundry: "Laundry"
-        case .rubbish: "Rubbish bins"
-        case .petFriendly: "Pets OK"
+        case .toilet: String(localized: "Toilet")
+        case .shower: String(localized: "Shower")
+        case .drinkingWater: String(localized: "Water")
+        case .dumpStation: String(localized: "Dump station")
+        case .power: String(localized: "Power")
+        case .wifi: String(localized: "Wi-Fi")
+        case .kitchen: String(localized: "Kitchen")
+        case .laundry: String(localized: "Laundry")
+        case .rubbish: String(localized: "Rubbish bins")
+        case .petFriendly: String(localized: "Pets OK")
         }
     }
 
@@ -134,6 +134,17 @@ enum Facility: String, CaseIterable, Identifiable, Codable {
 
 enum Money {
     static func nzd(_ value: Double) -> String {
-        value == 0 ? "Free" : value.formatted(.currency(code: "NZD"))
+        value == 0 ? String(localized: "Free") : value.formatted(.currency(code: "NZD"))
+    }
+}
+
+/// Counted phrases with proper singular/plural in every language.
+enum Counted {
+    static func nights(_ n: Int) -> String {
+        n == 1 ? String(localized: "1 night") : String(localized: "\(n) nights")
+    }
+
+    static func entries(_ n: Int) -> String {
+        n == 1 ? String(localized: "1 entry") : String(localized: "\(n) entries")
     }
 }

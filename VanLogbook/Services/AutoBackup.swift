@@ -36,7 +36,7 @@ final class AutoBackup: ObservableObject {
             folderName = url.lastPathComponent
             lastError = nil
         } catch {
-            lastError = "Couldn't remember that folder: \(error.localizedDescription)"
+            lastError = String(localized: "Couldn't remember that folder: \(error.localizedDescription)")
         }
     }
 
@@ -60,7 +60,7 @@ final class AutoBackup: ObservableObject {
 
     func backUpNow(container: ModelContainer) async {
         guard let folder = resolveFolder() else {
-            lastError = "The backup folder can't be found any more. Pick it again."
+            lastError = String(localized: "The backup folder can't be found any more. Pick it again.")
             return
         }
         do {
@@ -77,7 +77,7 @@ final class AutoBackup: ObservableObject {
             defaults.set(now, forKey: lastBackupKey)
             lastError = nil
         } catch {
-            lastError = "Last backup failed: \(error.localizedDescription)"
+            lastError = String(localized: "Last backup failed: \(error.localizedDescription)")
         }
     }
 

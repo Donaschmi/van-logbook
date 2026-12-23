@@ -7,15 +7,15 @@ enum Reminders {
     static func refresh(wofExpiry: Date?, nextServiceDate: Date?) async {
         let calendar = Calendar.current
         if let wof = wofExpiry, let warn = calendar.date(byAdding: .day, value: -14, to: wof) {
-            await schedule(id: "wof", title: "WOF runs out in 2 weeks",
-                           body: "Your warrant of fitness expires on \(wof.formatted(date: .long, time: .omitted)).",
+            await schedule(id: "wof", title: String(localized: "WOF runs out in 2 weeks"),
+                           body: String(localized: "Your warrant of fitness expires on \(wof.formatted(date: .long, time: .omitted))."),
                            on: warn)
         } else {
             cancel("wof")
         }
         if let service = nextServiceDate {
-            await schedule(id: "service", title: "Van service due",
-                           body: "It's been a while since the last service. Check the oil and book one in.",
+            await schedule(id: "service", title: String(localized: "Van service due"),
+                           body: String(localized: "It's been a while since the last service. Check the oil and book one in."),
                            on: service)
         } else {
             cancel("service")

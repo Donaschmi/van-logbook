@@ -3,6 +3,7 @@ import SwiftData
 
 @main
 struct VanLogbookApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     // Local, on-device store only. No iCloud entitlement, so nothing syncs.
     let container: ModelContainer = {
         do {
@@ -18,9 +19,15 @@ struct VanLogbookApp: App {
                 // Any save (new night, edit, delete, restore) triggers an auto-backup.
                 .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
                     AutoBackup.shared.scheduleBackup(container: container)
+                    Task { await EveningReminder.reschedule(container: container) }
                 }
         }
         .modelContainer(container)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await EveningReminder.reschedule(container: container) }
+            }
+        }
     }
 }
 

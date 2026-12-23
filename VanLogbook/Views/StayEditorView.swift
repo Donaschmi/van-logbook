@@ -42,7 +42,7 @@ struct StayEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    DatePicker(nights > 1 ? "First night" : "Night of", selection: $date, displayedComponents: .date)
+                    DatePicker(nights > 1 ? String(localized: "First night") : String(localized: "Night of"), selection: $date, displayedComponents: .date)
                     if stay == nil {
                         Stepper(value: $nights, in: 1...60) {
                             LabeledContent("Nights here", value: "\(nights)")
@@ -106,7 +106,7 @@ struct StayEditorView: View {
                             .keyboardType(.decimalPad)
                     }
                 } header: {
-                    Text(nights > 1 ? "Cost per night" : "Cost")
+                    Text(nights > 1 ? String(localized: "Cost per night") : String(localized: "Cost"))
                 } footer: {
                     if nights > 1 && cost > 0 {
                         Text("\((cost * Double(nights)).formatted(.currency(code: "NZD"))) in total.")
@@ -133,7 +133,7 @@ struct StayEditorView: View {
                             .frame(maxWidth: .infinity)
                     }
                     PhotosPicker(selection: $photoItem, matching: .images) {
-                        Label(photoData == nil ? "Choose from library" : "Replace from library",
+                        Label(photoData == nil ? String(localized: "Choose from library") : String(localized: "Replace from library"),
                               systemImage: "photo.on.rectangle")
                     }
                     if UIImagePickerController.isSourceTypeAvailable(.camera) {
@@ -153,7 +153,7 @@ struct StayEditorView: View {
                         .lineLimit(3...8)
                 }
             }
-            .navigationTitle(stay != nil ? "Edit night" : nights > 1 ? "New stay" : "New night")
+            .navigationTitle(stay != nil ? String(localized: "Edit night") : nights > 1 ? String(localized: "New stay") : String(localized: "New night"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -178,7 +178,7 @@ struct StayEditorView: View {
                 LocationPickerView(initial: coordinate) { picked in
                     coordinate = picked
                     manualLocationVersion += 1
-                    locationMessage = "Placed on the map."
+                    locationMessage = String(localized: "Placed on the map.")
                     Task {
                         await applyRegion(for: CLLocation(latitude: picked.latitude, longitude: picked.longitude))
                     }
@@ -208,19 +208,19 @@ struct StayEditorView: View {
 
     private func fetchLocation() async {
         locating = true
-        locationMessage = "Getting a GPS fix… this can take a minute with no signal."
+        locationMessage = String(localized: "Getting a GPS fix… this can take a minute with no signal.")
         defer { locating = false }
         do {
             let versionAtStart = manualLocationVersion
             let location = try await locator.currentLocation()
             guard manualLocationVersion == versionAtStart else { return }
             coordinate = location.coordinate
-            locationMessage = String(format: "Accurate to about %.0f m.", location.horizontalAccuracy)
+            locationMessage = String(localized: "Accurate to about \(Int(location.horizontalAccuracy.rounded())) m.")
             await applyRegion(for: location)
         } catch is CancellationError {
             // A newer request replaced this one.
         } catch {
-            locationMessage = "Couldn't get your location (\(error.localizedDescription)). You can pick it on the map instead."
+            locationMessage = String(localized: "Couldn't get your location (\(error.localizedDescription)). You can pick it on the map instead.")
         }
     }
 
@@ -229,7 +229,7 @@ struct StayEditorView: View {
         region = result.region
         if placeName.isEmpty, let name = result.placeName { placeName = name }
         if !result.fromGeocoder {
-            locationMessage = (locationMessage ?? "") + " Region guessed offline, check it's right."
+            locationMessage = (locationMessage.map { $0 + " " } ?? "") + String(localized: "Region guessed offline, check it's right.")
         }
     }
 
@@ -253,7 +253,7 @@ struct StayEditorView: View {
     private func usePhotoLocation(_ c: CLLocationCoordinate2D) {
         coordinate = c
         manualLocationVersion += 1
-        locationMessage = "Location taken from the photo."
+        locationMessage = String(localized: "Location taken from the photo.")
         Task { await applyRegion(for: CLLocation(latitude: c.latitude, longitude: c.longitude)) }
     }
 

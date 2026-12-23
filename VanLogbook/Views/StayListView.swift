@@ -6,6 +6,7 @@ struct StayListView: View {
     @Query(sort: \Stay.date, order: .reverse) private var stays: [Stay]
     @State private var showingNew = false
     @State private var showingExport = false
+    @State private var showingReminder = false
 
     var body: some View {
         NavigationStack {
@@ -41,13 +42,21 @@ struct StayListView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { showingExport = true } label: {
-                        Label("Backup", systemImage: "externaldrive")
+                    Menu {
+                        Button { showingExport = true } label: {
+                            Label("Backup & restore", systemImage: "externaldrive")
+                        }
+                        Button { showingReminder = true } label: {
+                            Label("Evening reminder", systemImage: "bell")
+                        }
+                    } label: {
+                        Label("Settings", systemImage: "gearshape")
                     }
                 }
             }
             .sheet(isPresented: $showingNew) { StayEditorView(stay: nil) }
             .sheet(isPresented: $showingExport) { ExportView(stays: stays) }
+            .sheet(isPresented: $showingReminder) { EveningReminderView() }
         }
     }
 
