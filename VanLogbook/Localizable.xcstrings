@@ -1,7 +1,677 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · avg %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · avg %2$@"
+          }
+        }
+      }
+    },
+    "%@ in total." : {
 
+    },
+    "%@ km left" : {
+
+    },
+    "%@ km to go" : {
+
+    },
+    "%@ L × %@ = %@, not %@. Worth a check." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ L × %2$@ = %3$@, not %4$@. Worth a check."
+          }
+        }
+      }
+    },
+    "%lld entries" : {
+
+    },
+    "%lld nights" : {
+
+    },
+    "0" : {
+
+    },
+    "0.00" : {
+
+    },
+    "0.000" : {
+
+    },
+    "1 entry" : {
+
+    },
+    "1 night" : {
+
+    },
+    "7 days" : {
+
+    },
+    "30 days" : {
+
+    },
+    "A notification to log tonight's spot. Nights you've already logged are skipped." : {
+
+    },
+    "Accurate to about %lld m." : {
+
+    },
+    "Add" : {
+
+    },
+    "Add a photo" : {
+
+    },
+    "Added %lld to your logbook." : {
+
+    },
+    "Added %lld, skipped %lld already in your logbook." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Added %1$lld, skipped %2$lld already in your logbook."
+          }
+        }
+      }
+    },
+    "Adds the nights from an exported file. Nights you already have are skipped, so restoring the same file twice is safe." : {
+
+    },
+    "All" : {
+
+    },
+    "Auto-backup" : {
+
+    },
+    "Average" : {
+
+    },
+    "avg %@ / day" : {
+
+    },
+    "Back up now" : {
+
+    },
+    "Backup" : {
+
+    },
+    "Backup & restore" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Category" : {
+
+    },
+    "Change folder…" : {
+
+    },
+    "Choose a backup folder…" : {
+
+    },
+    "Choose from library" : {
+
+    },
+    "Cost" : {
+
+    },
+    "Cost per night" : {
+
+    },
+    "Costs from the nights and van expenses you log show up here." : {
+
+    },
+    "Couldn't find the numbers. Try a closer photo without glare, or type them in." : {
+
+    },
+    "Couldn't get your location (%@). You can pick it on the map instead." : {
+
+    },
+    "Couldn't open that: %@" : {
+
+    },
+    "Couldn't read the odometer. Type it in instead." : {
+
+    },
+    "Couldn't remember that folder: %@" : {
+
+    },
+    "Counted from the last service you logged. Older diesels like the L300 often do oil changes every 5,000 km." : {
+
+    },
+    "Date" : {
+
+    },
+    "Day" : {
+
+    },
+    "DOC campsite" : {
+
+    },
+    "Done" : {
+
+    },
+    "Dump station" : {
+
+    },
+    "e.g. 2,000 km RUC" : {
+
+    },
+    "e.g. New brake pads" : {
+
+    },
+    "e.g. Oil and filter change" : {
+
+    },
+    "e.g. Third party insurance" : {
+
+    },
+    "e.g. WOF at VTNZ" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit night" : {
+
+    },
+    "Evening reminder" : {
+
+    },
+    "Every %@ km" : {
+
+    },
+    "Expired %@ km ago" : {
+
+    },
+    "Export" : {
+
+    },
+    "Facilities" : {
+
+    },
+    "Filled to the top" : {
+
+    },
+    "Filter pins" : {
+
+    },
+    "First night" : {
+
+    },
+    "Fit everything" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Found %lld of 3 numbers and they don't fully add up. Please check them." : {
+
+    },
+    "Free" : {
+
+    },
+    "Free nights" : {
+
+    },
+    "Freedom camping" : {
+
+    },
+    "Fuel" : {
+
+    },
+    "Fuel cost" : {
+
+    },
+    "Fuel use" : {
+
+    },
+    "Garage / place" : {
+
+    },
+    "Getting a GPS fix… this can take a minute with no signal." : {
+
+    },
+    "GPS" : {
+
+    },
+    "Group" : {
+
+    },
+    "Has an expiry date" : {
+
+    },
+    "History" : {
+
+    },
+    "Holiday park" : {
+
+    },
+    "How was it? Noise, view, sandflies…" : {
+
+    },
+    "Include photos" : {
+
+    },
+    "Insurance & rego" : {
+
+    },
+    "It's been a while since the last service. Check the oil and book one in." : {
+
+    },
+    "Kitchen" : {
+
+    },
+    "km" : {
+
+    },
+    "Last backup" : {
+
+    },
+    "Last backup failed: %@" : {
+
+    },
+    "Laundry" : {
+
+    },
+    "Leave at 0 for a free night." : {
+
+    },
+    "Litres" : {
+
+    },
+    "Location access is off. Turn it on in Settings › Van Logbook › Location." : {
+
+    },
+    "Location taken from the photo." : {
+
+    },
+    "Log a night" : {
+
+    },
+    "Log a service, WOF or RUC licence and the next due dates show up here." : {
+
+    },
+    "Log tonight" : {
+
+    },
+    "Log tonight's spot while you're there. GPS works without signal." : {
+
+    },
+    "Log where you're sleeping tonight. GPS works without signal." : {
+
+    },
+    "Logbook" : {
+
+    },
+    "Logs %lld nights, %@ to %@, at this spot." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Logs %1$lld nights, %2$@ to %3$@, at this spot."
+          }
+        }
+      }
+    },
+    "Map" : {
+
+    },
+    "Needed for L/100 km and cost per km." : {
+
+    },
+    "New night" : {
+
+    },
+    "New stay" : {
+
+    },
+    "Night of" : {
+
+    },
+    "Nights" : {
+
+    },
+    "Nights by region" : {
+
+    },
+    "Nights by type of spot" : {
+
+    },
+    "Nights here" : {
+
+    },
+    "Nights you log will appear here" : {
+
+    },
+    "No nights logged yet" : {
+
+    },
+    "No spending yet" : {
+
+    },
+    "No van costs yet" : {
+
+    },
+    "Not set" : {
+
+    },
+    "Notes" : {
+
+    },
+    "Nothing logged in this range." : {
+
+    },
+    "Notifications are off for Van Logbook. Turn them on in Settings › Notifications › Van Logbook." : {
+
+    },
+    "NZ$" : {
+
+    },
+    "Odometer" : {
+
+    },
+    "Of which fuel" : {
+
+    },
+    "Oil, filters, what was done…" : {
+
+    },
+    "Or every %lld months" : {
+
+    },
+    "Other" : {
+
+    },
+    "Overdue by %@ km" : {
+
+    },
+    "Per day" : {
+
+    },
+    "Per night" : {
+
+    },
+    "Pets OK" : {
+
+    },
+    "Photo" : {
+
+    },
+    "Photograph the odometer" : {
+
+    },
+    "Pick a folder once, ideally in iCloud Drive. After every change the app saves %@ there, photos included. To restore, use that file below." : {
+
+    },
+    "Pick on map" : {
+
+    },
+    "Pick spot" : {
+
+    },
+    "Place name" : {
+
+    },
+    "Placed on the map." : {
+
+    },
+    "Power" : {
+
+    },
+    "Price per litre" : {
+
+    },
+    "Private / farm stay" : {
+
+    },
+    "Range" : {
+
+    },
+    "Rating" : {
+
+    },
+    "Read %@ km from the photo. Check it's right." : {
+
+    },
+    "Read odometer from a photo" : {
+
+    },
+    "Read total, litres and price, and they add up." : {
+
+    },
+    "Reading the numbers…" : {
+
+    },
+    "Reading the odometer…" : {
+
+    },
+    "Receipt" : {
+
+    },
+    "Region" : {
+
+    },
+    "Region guessed offline, check it's right." : {
+
+    },
+    "Reinstalling from Xcode when the 7-day signing runs out keeps your data. Deleting the app does not." : {
+
+    },
+    "Remind me every evening" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Remove photo" : {
+
+    },
+    "Repair / parts" : {
+
+    },
+    "Replace from library" : {
+
+    },
+    "Replace photo" : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restore failed: %@" : {
+
+    },
+    "Restore from backup" : {
+
+    },
+    "Restore from backup file…" : {
+
+    },
+    "Road user charges" : {
+
+    },
+    "Rubbish bins" : {
+
+    },
+    "RUC licence" : {
+
+    },
+    "RUC paid to %@ km" : {
+
+    },
+    "Running cost" : {
+
+    },
+    "Save" : {
+
+    },
+    "Scan a fuel receipt" : {
+
+    },
+    "Scan pump screen or receipt" : {
+
+    },
+    "Service" : {
+
+    },
+    "Service at %@ km" : {
+
+    },
+    "Service by %@" : {
+
+    },
+    "Service interval" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share %@ file" : {
+
+    },
+    "Show all pins" : {
+
+    },
+    "Show route" : {
+
+    },
+    "Shower" : {
+
+    },
+    "Snap the pump screen or receipt after filling up, or log a service, WOF or RUC." : {
+
+    },
+    "Spend" : {
+
+    },
+    "Spent on the van" : {
+
+    },
+    "Spot" : {
+
+    },
+    "Station" : {
+
+    },
+    "Take photo" : {
+
+    },
+    "Tap the map to place the pin" : {
+
+    },
+    "That file isn't a Van Logbook export." : {
+
+    },
+    "The backup folder can't be found any more. Pick it again." : {
+
+    },
+    "The numbers are read on the phone, no signal needed. Check them before saving. Receipts read more reliably than pump screens." : {
+
+    },
+    "The odometer reading printed on the licence." : {
+
+    },
+    "Time" : {
+
+    },
+    "Toilet" : {
+
+    },
+    "Total" : {
+
+    },
+    "Turn off auto-backup" : {
+
+    },
+    "Type" : {
+
+    },
+    "Unknown" : {
+
+    },
+    "Unnamed spot" : {
+
+    },
+    "Use" : {
+
+    },
+    "Use a photo from the library" : {
+
+    },
+    "Use current location" : {
+
+    },
+    "Use photo's location" : {
+
+    },
+    "Valid to" : {
+
+    },
+    "Valid until" : {
+
+    },
+    "Van" : {
+
+    },
+    "Van costs" : {
+
+    },
+    "Van logbook (%lld nights, %lld van costs)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Van logbook (%1$lld nights, %2$lld van costs)"
+          }
+        }
+      }
+    },
+    "Van service due" : {
+
+    },
+    "Warrant of fitness" : {
+
+    },
+    "Water" : {
+
+    },
+    "What was it?" : {
+
+    },
+    "Where" : {
+
+    },
+    "Where are you sleeping tonight?" : {
+
+    },
+    "Wi-Fi" : {
+
+    },
+    "With photos it's a full backup: save it to Files or AirDrop it to your laptop. Without photos the file is small and easy to reuse for your blog." : {
+
+    },
+    "WOF" : {
+
+    },
+    "WOF runs out in 2 weeks" : {
+
+    },
+    "WOF until %@" : {
+
+    },
+    "Your warrant of fitness expires on %@." : {
+
+    }
   },
   "version" : "1.0"
 }
