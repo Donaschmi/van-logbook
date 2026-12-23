@@ -27,7 +27,7 @@ struct ExportView: View {
                     Section {
                         Toggle("Include photos", isOn: $includePhotos)
                         if let file {
-                            ShareLink(item: file, preview: SharePreview("Van logbook (\(stays.count) nights, \(vanEntries.count) van costs)")) {
+                            ShareLink(item: file, preview: SharePreview("Tiki Tour (\(stays.count) nights, \(vanEntries.count) van costs)")) {
                                 Label("Share \(ByteCountFormatter.string(fromByteCount: Int64(file.data.count), countStyle: .file)) file",
                                       systemImage: "square.and.arrow.up")
                             }
@@ -142,7 +142,7 @@ struct ExportView: View {
                 ? String(localized: "Added \(summary.added), skipped \(summary.skipped) already in your logbook.")
                 : String(localized: "Added \(summary.added) to your logbook.")
         } catch is DecodingError {
-            importMessage = String(localized: "That file isn't a Van Logbook export.")
+            importMessage = String(localized: "That file isn't a Tiki Tour export.")
         } catch {
             importMessage = String(localized: "Restore failed: \(error.localizedDescription)")
         }

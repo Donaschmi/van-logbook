@@ -31,7 +31,7 @@ struct EveningReminderView: View {
                 }
                 if denied {
                     Section {
-                        Text("Notifications are off for Van Logbook. Turn them on in Settings › Notifications › Van Logbook.")
+                        Text("Notifications are off for Tiki Tour. Turn them on in Settings › Notifications › Tiki Tour.")
                             .font(.footnote)
                             .foregroundStyle(.red)
                     }

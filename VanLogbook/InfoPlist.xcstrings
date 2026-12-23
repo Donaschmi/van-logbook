@@ -8,13 +8,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Van Logbook"
+            "value" : "Tiki Tour"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Van Logbook"
+            "value" : "Tiki Tour"
           }
         }
       }
@@ -62,13 +62,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Van Logbook saves the GPS position of each night's spot and shows it on your map."
+            "value" : "Tiki Tour saves the GPS position of each night's spot and shows it on your map."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Van Logbook enregistre la position GPS de chaque spot et l’affiche sur ta carte."
+            "value" : "Tiki Tour enregistre la position GPS de chaque spot et l’affiche sur ta carte."
           }
         }
       }

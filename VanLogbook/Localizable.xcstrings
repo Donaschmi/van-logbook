@@ -909,12 +909,12 @@
         }
       }
     },
-    "Location access is off. Turn it on in Settings › Van Logbook › Location." : {
+    "Location access is off. Turn it on in Settings › Tiki Tour › Location." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accès à la position est désactivé. Active-le dans Réglages › Van Logbook › Position."
+            "value" : "L’accès à la position est désactivé. Active-le dans Réglages › Tiki Tour › Position."
           }
         }
       }
@@ -1165,12 +1165,12 @@
         }
       }
     },
-    "Notifications are off for Van Logbook. Turn them on in Settings › Notifications › Van Logbook." : {
+    "Notifications are off for Tiki Tour. Turn them on in Settings › Notifications › Tiki Tour." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les notifications sont désactivées pour Van Logbook. Active-les dans Réglages › Notifications › Van Logbook."
+            "value" : "Les notifications sont désactivées pour Tiki Tour. Active-les dans Réglages › Notifications › Tiki Tour."
           }
         }
       }
@@ -1825,12 +1825,12 @@
         }
       }
     },
-    "That file isn't a Van Logbook export." : {
+    "That file isn't a Tiki Tour export." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n’est pas un export de Van Logbook."
+            "value" : "Ce fichier n’est pas un export de Tiki Tour."
           }
         }
       }
@@ -2015,18 +2015,18 @@
         }
       }
     },
-    "Van logbook (%lld nights, %lld van costs)" : {
+    "Tiki Tour (%lld nights, %lld van costs)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Van logbook (%1$lld nights, %2$lld van costs)"
+            "value" : "Tiki Tour (%1$lld nights, %2$lld van costs)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carnet de van (%1$lld nuits, %2$lld dépenses van)"
+            "value" : "Tiki Tour (%1$lld nuits, %2$lld dépenses van)"
           }
         }
       }

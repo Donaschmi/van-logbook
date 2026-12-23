@@ -1,4 +1,7 @@
-# Van Logbook
+# Tiki Tour
+
+(Kiwi slang for the scenic, roundabout way.) The Xcode project, bundle id and backup file keep
+the original `VanLogbook` / `van-logbook` names so existing data and backups keep working.
 
 Offline logbook for nights in the van: GPS spot, cost (NZD), facilities, rating, photo and notes.
 Map of every stay (with route line) and spend per day, per region and per type of spot.
