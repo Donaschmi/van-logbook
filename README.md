@@ -34,6 +34,12 @@ Better: **Backup › Choose a backup folder…** (e.g. in iCloud Drive) once, an
   (editable). Place name is only suggested when online.
 - Map: pins and route always show; the base map tiles need data unless that area is cached.
 
+## Languages
+
+English and French, following the iPhone's language. Texts live in `VanLogbook/Localizable.xcstrings`
+(and `InfoPlist.xcstrings` for permission prompts); Xcode adds new strings there on build.
+To try French without changing the phone: Product › Scheme › Edit Scheme › Run › App Language.
+
 ## Layout
 
 - `Models/` SwiftData `Stay` and `VanEntry` models, van stats, camp types, facilities, NZ regions

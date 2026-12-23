@@ -10,6 +10,12 @@
             "state" : "new",
             "value" : "Van Logbook"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Van Logbook"
+          }
         }
       }
     },
@@ -20,6 +26,12 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "VanLogbook"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "VanLogbook"
           }
         }
@@ -34,6 +46,12 @@
             "state" : "new",
             "value" : "Take a photo of tonight's spot for your logbook."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prends en photo le spot de la nuit pour ton carnet."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Van Logbook saves the GPS position of each night's spot and shows it on your map."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Van Logbook enregistre la position GPS de chaque spot et l’affiche sur ta carte."
           }
         }
       }

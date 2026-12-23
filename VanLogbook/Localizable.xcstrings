@@ -8,17 +8,44 @@
             "state" : "new",
             "value" : "%1$@ · avg %2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · moy. %2$@"
+          }
         }
       }
     },
     "%@ in total." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ au total."
+          }
+        }
+      }
     },
     "%@ km left" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %@ km"
+          }
+        }
+      }
     },
     "%@ km to go" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans %@ km"
+          }
+        }
+      }
     },
     "%@ L × %@ = %@, not %@. Worth a check." : {
       "localizations" : {
@@ -27,50 +54,154 @@
             "state" : "new",
             "value" : "%1$@ L × %2$@ = %3$@, not %4$@. Worth a check."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ L × %2$@ = %3$@, et non %4$@. À vérifier."
+          }
         }
       }
     },
     "%lld entries" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dépenses"
+          }
+        }
+      }
     },
     "%lld nights" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nuits"
+          }
+        }
+      }
     },
     "0" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
     },
     "0.00" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0,00"
+          }
+        }
+      }
     },
     "0.000" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0,000"
+          }
+        }
+      }
     },
     "1 entry" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 dépense"
+          }
+        }
+      }
     },
     "1 night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 nuit"
+          }
+        }
+      }
     },
     "7 days" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 jours"
+          }
+        }
+      }
     },
     "30 days" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 jours"
+          }
+        }
+      }
     },
     "A notification to log tonight's spot. Nights you've already logged are skipped." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une notification pour noter le spot de la nuit. Les nuits déjà notées sont ignorées."
+          }
+        }
+      }
     },
     "Accurate to about %lld m." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précision d’environ %lld m."
+          }
+        }
+      }
     },
     "Add" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
+        }
+      }
     },
     "Add a photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une photo"
+          }
+        }
+      }
     },
     "Added %lld to your logbook." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ajouté(s) au carnet."
+          }
+        }
+      }
     },
     "Added %lld, skipped %lld already in your logbook." : {
       "localizations" : {
@@ -79,239 +210,784 @@
             "state" : "new",
             "value" : "Added %1$lld, skipped %2$lld already in your logbook."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld ajouté(s), %2$lld déjà dans le carnet ignoré(s)."
+          }
         }
       }
     },
     "Adds the nights from an exported file. Nights you already have are skipped, so restoring the same file twice is safe." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute les nuits d’un fichier exporté. Les nuits déjà présentes sont ignorées : restaurer deux fois le même fichier ne pose aucun problème."
+          }
+        }
+      }
     },
     "All" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout"
+          }
+        }
+      }
     },
     "Auto-backup" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde auto"
+          }
+        }
+      }
     },
     "Average" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moyenne"
+          }
+        }
+      }
     },
     "avg %@ / day" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moy. %@ / jour"
+          }
+        }
+      }
     },
     "Back up now" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder maintenant"
+          }
+        }
+      }
     },
     "Backup" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde"
+          }
+        }
+      }
     },
     "Backup & restore" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde et restauration"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
+      }
     },
     "Category" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catégorie"
+          }
+        }
+      }
     },
     "Change folder…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de dossier…"
+          }
+        }
+      }
     },
     "Choose a backup folder…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un dossier de sauvegarde…"
+          }
+        }
+      }
     },
     "Choose from library" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir dans la photothèque"
+          }
+        }
+      }
     },
     "Cost" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix"
+          }
+        }
+      }
     },
     "Cost per night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix par nuit"
+          }
+        }
+      }
     },
     "Costs from the nights and van expenses you log show up here." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dépenses de tes nuits et du van s’affichent ici."
+          }
+        }
+      }
     },
     "Couldn't find the numbers. Try a closer photo without glare, or type them in." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de trouver les chiffres. Essaie une photo plus proche, sans reflet, ou saisis-les."
+          }
+        }
+      }
     },
     "Couldn't get your location (%@). You can pick it on the map instead." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’obtenir ta position (%@). Tu peux la choisir sur la carte."
+          }
+        }
+      }
     },
     "Couldn't open that: %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir : %@"
+          }
+        }
+      }
     },
     "Couldn't read the odometer. Type it in instead." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire le compteur. Saisis-le à la main."
+          }
+        }
+      }
     },
     "Couldn't remember that folder: %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de mémoriser ce dossier : %@"
+          }
+        }
+      }
     },
     "Counted from the last service you logged. Older diesels like the L300 often do oil changes every 5,000 km." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculé à partir du dernier entretien noté. Les vieux diesels comme le L300 font souvent la vidange tous les 5 000 km."
+          }
+        }
+      }
     },
     "Date" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        }
+      }
     },
     "Day" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour"
+          }
+        }
+      }
     },
     "DOC campsite" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camping DOC"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "Dump station" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidange eaux usées"
+          }
+        }
+      }
     },
     "e.g. 2,000 km RUC" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. RUC 2 000 km"
+          }
+        }
+      }
     },
     "e.g. New brake pads" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. Plaquettes de frein neuves"
+          }
+        }
+      }
     },
     "e.g. Oil and filter change" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. Vidange et filtre"
+          }
+        }
+      }
     },
     "e.g. Third party insurance" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. Assurance au tiers"
+          }
+        }
+      }
     },
     "e.g. WOF at VTNZ" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. WOF chez VTNZ"
+          }
+        }
+      }
     },
     "Edit" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        }
+      }
     },
     "Edit night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier la nuit"
+          }
+        }
+      }
     },
     "Evening reminder" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel du soir"
+          }
+        }
+      }
     },
     "Every %@ km" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les %@ km"
+          }
+        }
+      }
     },
     "Expired %@ km ago" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiré depuis %@ km"
+          }
+        }
+      }
     },
     "Export" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter"
+          }
+        }
+      }
     },
     "Facilities" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Équipements"
+          }
+        }
+      }
     },
     "Filled to the top" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plein complet"
+          }
+        }
+      }
     },
     "Filter pins" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer les repères"
+          }
+        }
+      }
     },
     "First night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Première nuit"
+          }
+        }
+      }
     },
     "Fit everything" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout afficher"
+          }
+        }
+      }
     },
     "Folder" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier"
+          }
+        }
+      }
     },
     "Found %lld of 3 numbers and they don't fully add up. Please check them." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld chiffre(s) sur 3 trouvé(s), et le calcul ne tombe pas juste. Vérifie-les."
+          }
+        }
+      }
     },
     "Free" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratuit"
+          }
+        }
+      }
     },
     "Free nights" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuits gratuites"
+          }
+        }
+      }
     },
     "Freedom camping" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camping sauvage"
+          }
+        }
+      }
     },
     "Fuel" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carburant"
+          }
+        }
+      }
     },
     "Fuel cost" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coût carburant"
+          }
+        }
+      }
     },
     "Fuel use" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consommation"
+          }
+        }
+      }
     },
     "Garage / place" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garage / lieu"
+          }
+        }
+      }
     },
     "Getting a GPS fix… this can take a minute with no signal." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche GPS… cela peut prendre une minute sans réseau."
+          }
+        }
+      }
     },
     "GPS" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS"
+          }
+        }
+      }
     },
     "Group" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupe"
+          }
+        }
+      }
     },
     "Has an expiry date" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A une date d’expiration"
+          }
+        }
+      }
     },
     "History" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique"
+          }
+        }
+      }
     },
     "Holiday park" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holiday park"
+          }
+        }
+      }
     },
     "How was it? Noise, view, sandflies…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’était comment ? Bruit, vue, sandflies…"
+          }
+        }
+      }
     },
     "Include photos" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclure les photos"
+          }
+        }
+      }
     },
     "Insurance & rego" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assurance et rego"
+          }
+        }
+      }
     },
     "It's been a while since the last service. Check the oil and book one in." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dernier entretien date un peu. Vérifie l’huile et prends rendez-vous."
+          }
+        }
+      }
     },
     "Kitchen" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisine"
+          }
+        }
+      }
     },
     "km" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        }
+      }
     },
     "Last backup" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière sauvegarde"
+          }
+        }
+      }
     },
     "Last backup failed: %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la dernière sauvegarde : %@"
+          }
+        }
+      }
     },
     "Laundry" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laverie"
+          }
+        }
+      }
     },
     "Leave at 0 for a free night." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisse 0 pour une nuit gratuite."
+          }
+        }
+      }
     },
     "Litres" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Litres"
+          }
+        }
+      }
     },
     "Location access is off. Turn it on in Settings › Van Logbook › Location." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à la position est désactivé. Active-le dans Réglages › Van Logbook › Position."
+          }
+        }
+      }
     },
     "Location taken from the photo." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position reprise de la photo."
+          }
+        }
+      }
     },
     "Log a night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter une nuit"
+          }
+        }
+      }
     },
     "Log a service, WOF or RUC licence and the next due dates show up here." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note un entretien, un WOF ou une licence RUC et les prochaines échéances s’afficheront ici."
+          }
+        }
+      }
     },
     "Log tonight" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter cette nuit"
+          }
+        }
+      }
     },
     "Log tonight's spot while you're there. GPS works without signal." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note le spot de ce soir tant que tu y es. Le GPS marche sans réseau."
+          }
+        }
+      }
     },
     "Log where you're sleeping tonight. GPS works without signal." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note où tu dors ce soir. Le GPS marche sans réseau."
+          }
+        }
+      }
     },
     "Logbook" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carnet"
+          }
+        }
+      }
     },
     "Logs %lld nights, %@ to %@, at this spot." : {
       "localizations" : {
@@ -320,311 +996,1024 @@
             "state" : "new",
             "value" : "Logs %1$lld nights, %2$@ to %3$@, at this spot."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre %1$lld nuits à ce spot, du %2$@ au %3$@."
+          }
         }
       }
     },
     "Map" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte"
+          }
+        }
+      }
     },
     "Needed for L/100 km and cost per km." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire pour les L/100 km et le coût par km."
+          }
+        }
+      }
     },
     "New night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle nuit"
+          }
+        }
+      }
     },
     "New stay" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau séjour"
+          }
+        }
+      }
     },
     "Night of" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit du"
+          }
+        }
+      }
     },
     "Nights" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuits"
+          }
+        }
+      }
     },
     "Nights by region" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuits par région"
+          }
+        }
+      }
     },
     "Nights by type of spot" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuits par type de spot"
+          }
+        }
+      }
     },
     "Nights here" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuits ici"
+          }
+        }
+      }
     },
     "Nights you log will appear here" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes nuits apparaîtront ici"
+          }
+        }
+      }
     },
     "No nights logged yet" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune nuit notée"
+          }
+        }
+      }
     },
     "No spending yet" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune dépense"
+          }
+        }
+      }
     },
     "No van costs yet" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune dépense pour le van"
+          }
+        }
+      }
     },
     "Not set" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non défini"
+          }
+        }
+      }
     },
     "Notes" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
     },
     "Nothing logged in this range." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de noté sur cette période."
+          }
+        }
+      }
     },
     "Notifications are off for Van Logbook. Turn them on in Settings › Notifications › Van Logbook." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées pour Van Logbook. Active-les dans Réglages › Notifications › Van Logbook."
+          }
+        }
+      }
     },
     "NZ$" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NZ$"
+          }
+        }
+      }
     },
     "Odometer" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compteur"
+          }
+        }
+      }
     },
     "Of which fuel" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dont carburant"
+          }
+        }
+      }
     },
     "Oil, filters, what was done…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huile, filtres, travaux faits…"
+          }
+        }
+      }
     },
     "Or every %lld months" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou tous les %lld mois"
+          }
+        }
+      }
     },
     "Other" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre"
+          }
+        }
+      }
     },
     "Overdue by %@ km" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En retard de %@ km"
+          }
+        }
+      }
     },
     "Per day" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par jour"
+          }
+        }
+      }
     },
     "Per night" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par nuit"
+          }
+        }
+      }
     },
     "Pets OK" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animaux acceptés"
+          }
+        }
+      }
     },
     "Photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
     },
     "Photograph the odometer" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photographier le compteur"
+          }
+        }
+      }
     },
     "Pick a folder once, ideally in iCloud Drive. After every change the app saves %@ there, photos included. To restore, use that file below." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis un dossier une fois, idéalement dans iCloud Drive. Après chaque modification, l’app y enregistre %@, photos comprises. Pour restaurer, utilise ce fichier ci-dessous."
+          }
+        }
+      }
     },
     "Pick on map" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir sur la carte"
+          }
+        }
+      }
     },
     "Pick spot" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir le spot"
+          }
+        }
+      }
     },
     "Place name" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du lieu"
+          }
+        }
+      }
     },
     "Placed on the map." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placé sur la carte."
+          }
+        }
+      }
     },
     "Power" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Électricité"
+          }
+        }
+      }
     },
     "Price per litre" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix au litre"
+          }
+        }
+      }
     },
     "Private / farm stay" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privé / ferme"
+          }
+        }
+      }
     },
     "Range" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Période"
+          }
+        }
+      }
     },
     "Rating" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        }
+      }
     },
     "Read %@ km from the photo. Check it's right." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ km lus sur la photo. Vérifie que c’est juste."
+          }
+        }
+      }
     },
     "Read odometer from a photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire le compteur sur une photo"
+          }
+        }
+      }
     },
     "Read total, litres and price, and they add up." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total, litres et prix lus, et le calcul tombe juste."
+          }
+        }
+      }
     },
     "Reading the numbers…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des chiffres…"
+          }
+        }
+      }
     },
     "Reading the odometer…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture du compteur…"
+          }
+        }
+      }
     },
     "Receipt" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçu"
+          }
+        }
+      }
     },
     "Region" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Région"
+          }
+        }
+      }
     },
     "Region guessed offline, check it's right." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Région devinée hors ligne, vérifie-la."
+          }
+        }
+      }
     },
     "Reinstalling from Xcode when the 7-day signing runs out keeps your data. Deleting the app does not." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réinstaller depuis Xcode quand la signature de 7 jours expire garde tes données. Supprimer l’app les efface."
+          }
+        }
+      }
     },
     "Remind me every evening" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Me le rappeler chaque soir"
+          }
+        }
+      }
     },
     "Reminders" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappels"
+          }
+        }
+      }
     },
     "Remove photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la photo"
+          }
+        }
+      }
     },
     "Repair / parts" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réparation / pièces"
+          }
+        }
+      }
     },
     "Replace from library" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacer depuis la photothèque"
+          }
+        }
+      }
     },
     "Replace photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacer la photo"
+          }
+        }
+      }
     },
     "Restore" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer"
+          }
+        }
+      }
     },
     "Restore failed: %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la restauration : %@"
+          }
+        }
+      }
     },
     "Restore from backup" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer une sauvegarde"
+          }
+        }
+      }
     },
     "Restore from backup file…" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer depuis un fichier…"
+          }
+        }
+      }
     },
     "Road user charges" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taxe routière (RUC)"
+          }
+        }
+      }
     },
     "Rubbish bins" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poubelles"
+          }
+        }
+      }
     },
     "RUC licence" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence RUC"
+          }
+        }
+      }
     },
     "RUC paid to %@ km" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUC payée jusqu’à %@ km"
+          }
+        }
+      }
     },
     "Running cost" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coût total"
+          }
+        }
+      }
     },
     "Save" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        }
+      }
     },
     "Scan a fuel receipt" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner un reçu de carburant"
+          }
+        }
+      }
     },
     "Scan pump screen or receipt" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner la pompe ou le reçu"
+          }
+        }
+      }
     },
     "Service" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entretien"
+          }
+        }
+      }
     },
     "Service at %@ km" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entretien à %@ km"
+          }
+        }
+      }
     },
     "Service by %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entretien avant le %@"
+          }
+        }
+      }
     },
     "Service interval" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervalle d’entretien"
+          }
+        }
+      }
     },
     "Settings" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        }
+      }
     },
     "Share %@ file" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager le fichier (%@)"
+          }
+        }
+      }
     },
     "Show all pins" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher tous les repères"
+          }
+        }
+      }
     },
     "Show route" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher l’itinéraire"
+          }
+        }
+      }
     },
     "Shower" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Douche"
+          }
+        }
+      }
     },
     "Snap the pump screen or receipt after filling up, or log a service, WOF or RUC." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prends en photo la pompe ou le reçu après le plein, ou note un entretien, un WOF ou une RUC."
+          }
+        }
+      }
     },
     "Spend" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépenses"
+          }
+        }
+      }
     },
     "Spent on the van" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépensé pour le van"
+          }
+        }
+      }
     },
     "Spot" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spot"
+          }
+        }
+      }
     },
     "Station" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Station"
+          }
+        }
+      }
     },
     "Take photo" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre une photo"
+          }
+        }
+      }
     },
     "Tap the map to place the pin" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche la carte pour placer le repère"
+          }
+        }
+      }
     },
     "That file isn't a Van Logbook export." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas un export de Van Logbook."
+          }
+        }
+      }
     },
     "The backup folder can't be found any more. Pick it again." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier de sauvegarde est introuvable. Choisis-le à nouveau."
+          }
+        }
+      }
     },
     "The numbers are read on the phone, no signal needed. Check them before saving. Receipts read more reliably than pump screens." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres sont lus sur le téléphone, sans réseau. Vérifie-les avant d’enregistrer. Les reçus se lisent mieux que les écrans de pompe."
+          }
+        }
+      }
     },
     "The odometer reading printed on the licence." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le kilométrage imprimé sur la licence."
+          }
+        }
+      }
     },
     "Time" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure"
+          }
+        }
+      }
     },
     "Toilet" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toilettes"
+          }
+        }
+      }
     },
     "Total" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        }
+      }
     },
     "Turn off auto-backup" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver la sauvegarde auto"
+          }
+        }
+      }
     },
     "Type" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      }
     },
     "Unknown" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inconnue"
+          }
+        }
+      }
     },
     "Unnamed spot" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spot sans nom"
+          }
+        }
+      }
     },
     "Use" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser"
+          }
+        }
+      }
     },
     "Use a photo from the library" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser une photo de la photothèque"
+          }
+        }
+      }
     },
     "Use current location" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser ma position"
+          }
+        }
+      }
     },
     "Use photo's location" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser la position de la photo"
+          }
+        }
+      }
     },
     "Valid to" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valable jusqu’à"
+          }
+        }
+      }
     },
     "Valid until" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valable jusqu’au"
+          }
+        }
+      }
     },
     "Van" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Van"
+          }
+        }
+      }
     },
     "Van costs" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépenses du van"
+          }
+        }
+      }
     },
     "Van logbook (%lld nights, %lld van costs)" : {
       "localizations" : {
@@ -633,44 +2022,134 @@
             "state" : "new",
             "value" : "Van logbook (%1$lld nights, %2$lld van costs)"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carnet de van (%1$lld nuits, %2$lld dépenses van)"
+          }
         }
       }
     },
     "Van service due" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entretien du van à prévoir"
+          }
+        }
+      }
     },
     "Warrant of fitness" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warrant of fitness (WOF)"
+          }
+        }
+      }
     },
     "Water" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eau"
+          }
+        }
+      }
     },
     "What was it?" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’était quoi ?"
+          }
+        }
+      }
     },
     "Where" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où"
+          }
+        }
+      }
     },
     "Where are you sleeping tonight?" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où dors-tu ce soir ?"
+          }
+        }
+      }
     },
     "Wi-Fi" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        }
+      }
     },
     "With photos it's a full backup: save it to Files or AirDrop it to your laptop. Without photos the file is small and easy to reuse for your blog." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec les photos, c’est une sauvegarde complète : enregistre-la dans Fichiers ou envoie-la par AirDrop sur ton ordi. Sans photos, le fichier est léger et facile à réutiliser pour ton blog."
+          }
+        }
+      }
     },
     "WOF" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOF"
+          }
+        }
+      }
     },
     "WOF runs out in 2 weeks" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le WOF expire dans 2 semaines"
+          }
+        }
+      }
     },
     "WOF until %@" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WOF valable jusqu’au %@"
+          }
+        }
+      }
     },
     "Your warrant of fitness expires on %@." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton WOF expire le %@."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
