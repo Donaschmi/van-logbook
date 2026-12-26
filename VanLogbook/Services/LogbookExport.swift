@@ -76,6 +76,8 @@ struct VanEntryRecord: Codable {
     var litres: Double?
     var pricePerLitre: Double?
     var fullTank: Bool
+    /// Added after version 2 files were first written; missing in older backups.
+    var missedFillBefore: Bool?
     var title: String
     var notes: String
     var placeName: String
@@ -93,6 +95,7 @@ struct VanEntryRecord: Codable {
         litres = e.litres
         pricePerLitre = e.pricePerLitre
         fullTank = e.fullTank
+        missedFillBefore = e.missedFillBefore
         title = e.title
         notes = e.notes
         placeName = e.placeName
@@ -112,6 +115,7 @@ struct VanEntryRecord: Codable {
             litres: litres,
             pricePerLitre: pricePerLitre,
             fullTank: fullTank,
+            missedFillBefore: missedFillBefore ?? false,
             title: title,
             notes: notes,
             placeName: placeName,

@@ -17,6 +17,7 @@ struct VanEntryEditorView: View {
     @State private var litres: Double?
     @State private var pricePerLitre: Double?
     @State private var fullTank = true
+    @State private var missedFillBefore = false
     @State private var title = ""
     @State private var notes = ""
     @State private var placeName = ""
@@ -221,6 +222,11 @@ struct VanEntryEditorView: View {
                     .multilineTextAlignment(.trailing)
             }
             Toggle("Filled to the top", isOn: $fullTank)
+            Toggle("Missed a fill-up before this one", isOn: $missedFillBefore)
+            if missedFillBefore {
+                Text("The stretch before this fill is left out of L/100 km, so a forgotten receipt doesn't skew it.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             if let check = consistencyNote {
                 Text(check).font(.footnote).foregroundStyle(.orange)
             }
@@ -275,6 +281,7 @@ struct VanEntryEditorView: View {
             litres = entry.litres
             pricePerLitre = entry.pricePerLitre
             fullTank = entry.fullTank
+            missedFillBefore = entry.missedFillBefore
             title = entry.title
             notes = entry.notes
             placeName = entry.placeName
@@ -368,6 +375,7 @@ struct VanEntryEditorView: View {
         target.litres = kind == .fuel ? litres : nil
         target.pricePerLitre = kind == .fuel ? pricePerLitre : nil
         target.fullTank = kind == .fuel ? fullTank : false
+        target.missedFillBefore = kind == .fuel && missedFillBefore
         target.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         target.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         target.placeName = placeName.trimmingCharacters(in: .whitespacesAndNewlines)

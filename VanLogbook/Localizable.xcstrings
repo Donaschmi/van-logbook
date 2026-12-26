@@ -2150,6 +2150,26 @@
           }
         }
       }
+    },
+    "Missed a fill-up before this one" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plein oublié avant celui-ci"
+          }
+        }
+      }
+    },
+    "The stretch before this fill is left out of L/100 km, so a forgotten receipt doesn't skew it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le trajet avant ce plein est exclu du calcul des L/100 km, pour qu’un reçu oublié ne fausse pas la moyenne."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

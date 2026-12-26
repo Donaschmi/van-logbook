@@ -17,6 +17,9 @@ final class VanEntry {
     var pricePerLitre: Double?
     /// Filled to the top. Only full-to-full fills are used for L/100 km.
     var fullTank: Bool
+    /// A fill-up before this one wasn't logged: the stretch ending here is left
+    /// out of L/100 km instead of being counted with missing litres.
+    var missedFillBefore: Bool = false
     var title: String
     var notes: String
     var placeName: String
@@ -38,6 +41,7 @@ final class VanEntry {
         litres: Double? = nil,
         pricePerLitre: Double? = nil,
         fullTank: Bool = true,
+        missedFillBefore: Bool = false,
         title: String = "",
         notes: String = "",
         placeName: String = "",
@@ -54,6 +58,7 @@ final class VanEntry {
         self.litres = litres
         self.pricePerLitre = pricePerLitre
         self.fullTank = fullTank
+        self.missedFillBefore = missedFillBefore
         self.title = title
         self.notes = notes
         self.placeName = placeName
@@ -158,6 +163,13 @@ struct VanStats {
         var since = 0.0
         for fill in fills {
             guard let odo = fill.odometer, let l = fill.litres else { continue }
+            if fill.missedFillBefore {
+                // Litres are missing for the stretch ending here: skip it and
+                // start counting again from this fill if it's a full tank.
+                lastFull = fill.fullTank ? odo : nil
+                since = 0
+                continue
+            }
             if lastFull != nil { since += l }
             if fill.fullTank {
                 if let start = lastFull, odo > start {
