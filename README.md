@@ -107,6 +107,10 @@ swiftc VanLogbook/Services/FuelTextParser.swift Tests/FuelParserCheck/main.swift
 
 Bug reports and ideas are welcome as issues. Please open one before writing code, so we can agree on the change and on how your contribution is licensed.
 
+## Support
+
+If you like Tiki Tour, you can [buy me a coffee](https://buymeacoffee.com/donaschmi).
+
 ## License
 
 Copyright © 2026 Donatien Schmitz.
