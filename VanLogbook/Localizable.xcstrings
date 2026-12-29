@@ -429,12 +429,12 @@
         }
       }
     },
-    "Counted from the last service you logged. Older diesels like the L300 often do oil changes every 5,000 km." : {
+    "Counted from the last service you logged. The right interval depends on your van: check its handbook or ask your mechanic." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calculé à partir du dernier entretien noté. Les vieux diesels comme le L300 font souvent la vidange tous les 5 000 km."
+            "value" : "Calculé à partir du dernier entretien noté. Le bon intervalle dépend de ton van : regarde le manuel ou demande à ton garagiste."
           }
         }
       }
