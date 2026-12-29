@@ -939,12 +939,12 @@
         }
       }
     },
-    "Log a service, WOF or RUC licence and the next due dates show up here." : {
+    "Log a service, WOF, rego or RUC licence and the next due dates show up here." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Note un entretien, un WOF ou une licence RUC et les prochaines échéances s’afficheront ici."
+            "value" : "Note un entretien, un WOF, une rego ou une licence RUC et les prochaines échéances s’afficheront ici."
           }
         }
       }
@@ -1471,6 +1471,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Région devinée hors ligne, vérifie-la."
+          }
+        }
+      }
+    },
+    "Rego" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rego"
+          }
+        }
+      }
+    },
+    "Rego expiry date" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date d’expiration de la rego"
+          }
+        }
+      }
+    },
+    "Rego runs out in 2 weeks" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La rego expire dans 2 semaines"
+          }
+        }
+      }
+    },
+    "Rego runs out soon" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La rego expire bientôt"
+          }
+        }
+      }
+    },
+    "Rego until %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rego valable jusqu’au %@"
           }
         }
       }
@@ -2137,6 +2187,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "WOF valable jusqu’au %@"
+          }
+        }
+      }
+    },
+    "You get a reminder 2 weeks before the rego runs out, or the next morning if it's sooner than that." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu reçois un rappel 2 semaines avant l’expiration de la rego, ou le lendemain matin si c’est plus proche."
+          }
+        }
+      }
+    },
+    "Your rego expires on %@." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta rego expire le %@."
           }
         }
       }
