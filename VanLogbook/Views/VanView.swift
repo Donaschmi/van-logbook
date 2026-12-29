@@ -60,6 +60,7 @@ struct VanView: View {
             .sheet(isPresented: $showSettings) { settings }
             .task(id: reminderKey) {
                 await Reminders.refresh(wofExpiry: stats.wofExpiry,
+                                        regoExpiry: stats.regoExpiry,
                                         nextServiceDate: stats.nextServiceDate(months: serviceIntervalMonths))
             }
         }
@@ -70,7 +71,7 @@ struct VanView: View {
     }
 
     private var reminderKey: String {
-        "\(stats.wofExpiry?.timeIntervalSince1970 ?? 0)|\(stats.nextServiceDate(months: serviceIntervalMonths)?.timeIntervalSince1970 ?? 0)"
+        "\(stats.wofExpiry?.timeIntervalSince1970 ?? 0)|\(stats.regoExpiry?.timeIntervalSince1970 ?? 0)|\(stats.nextServiceDate(months: serviceIntervalMonths)?.timeIntervalSince1970 ?? 0)"
     }
 
     private var dashboard: some View {
@@ -107,6 +108,12 @@ struct VanView: View {
                         detail: wof.formatted(.relative(presentation: .named)),
                         urgent: wof.timeIntervalSinceNow < 30 * 86_400)
         }
+        if let rego = stats.regoExpiry {
+            ReminderRow(symbol: "doc.text.fill",
+                        title: String(localized: "Rego until \(rego.formatted(date: .abbreviated, time: .omitted))"),
+                        detail: rego.formatted(.relative(presentation: .named)),
+                        urgent: rego.timeIntervalSinceNow < 30 * 86_400)
+        }
         if let ruc = stats.rucValidToKm {
             let left = odo.map { ruc - $0 }
             ReminderRow(symbol: "road.lanes",
@@ -114,8 +121,8 @@ struct VanView: View {
                         detail: left.map { $0 >= 0 ? String(localized: "\($0.formatted()) km left") : String(localized: "Expired \((-$0).formatted()) km ago") },
                         urgent: (left ?? .max) < 500)
         }
-        if stats.lastService == nil && stats.wofExpiry == nil && stats.rucValidToKm == nil {
-            Text("Log a service, WOF or RUC licence and the next due dates show up here.")
+        if stats.lastService == nil && stats.wofExpiry == nil && stats.regoExpiry == nil && stats.rucValidToKm == nil {
+            Text("Log a service, WOF, rego or RUC licence and the next due dates show up here.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
     }
