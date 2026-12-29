@@ -185,6 +185,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tiki Tour";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of tonight's spot for your logbook.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tiki Tour saves the GPS position of each night's spot and shows it on your map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -215,6 +216,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tiki Tour";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of tonight's spot for your logbook.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tiki Tour saves the GPS position of each night's spot and shows it on your map.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

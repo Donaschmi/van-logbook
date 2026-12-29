@@ -84,6 +84,8 @@ struct VanEntryRecord: Codable {
     var latitude: Double?
     var longitude: Double?
     var wofExpiry: Date?
+    /// Missing in backups written before rego had an expiry date.
+    var regoExpiry: Date?
     var rucValidToKm: Int?
     var photoJPEGBase64: String?
 
@@ -102,6 +104,7 @@ struct VanEntryRecord: Codable {
         latitude = e.hasLocation ? e.latitude : nil
         longitude = e.hasLocation ? e.longitude : nil
         wofExpiry = e.wofExpiry
+        regoExpiry = e.regoExpiry
         rucValidToKm = e.rucValidToKm
         photoJPEGBase64 = includePhoto ? e.photoData?.base64EncodedString() : nil
     }
@@ -122,6 +125,7 @@ struct VanEntryRecord: Codable {
             latitude: latitude ?? 0,
             longitude: longitude ?? 0,
             wofExpiry: wofExpiry,
+            regoExpiry: regoExpiry,
             rucValidToKm: rucValidToKm,
             photoData: photoJPEGBase64.flatMap { Data(base64Encoded: $0) }
         )

@@ -24,6 +24,9 @@ struct VanEntryEditorView: View {
     @State private var coordinate: CLLocationCoordinate2D?
     @State private var hasWofExpiry = true
     @State private var wofExpiry = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
+    /// Off by default: the same entry type is used for insurance alone.
+    @State private var hasRegoExpiry = false
+    @State private var regoExpiry = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
     @State private var rucValidToKm: Int?
     @State private var photoData: Data?
 
@@ -102,11 +105,28 @@ struct VanEntryEditorView: View {
                 }
 
                 if kind == .wof {
-                    Section("Warrant of fitness") {
+                    Section {
                         Toggle("Has an expiry date", isOn: $hasWofExpiry)
                         if hasWofExpiry {
                             DatePicker("Valid until", selection: $wofExpiry, displayedComponents: .date)
                         }
+                    } header: {
+                        Text("Warrant of fitness")
+                    } footer: {
+                        Text("You get a reminder 2 weeks before the WOF runs out, or the next morning if it's sooner than that.")
+                    }
+                }
+
+                if kind == .insurance {
+                    Section {
+                        Toggle("Rego expiry date", isOn: $hasRegoExpiry)
+                        if hasRegoExpiry {
+                            DatePicker("Valid until", selection: $regoExpiry, displayedComponents: .date)
+                        }
+                    } header: {
+                        Text("Rego")
+                    } footer: {
+                        Text("You get a reminder 2 weeks before the rego runs out, or the next morning if it's sooner than that.")
                     }
                 }
 
@@ -288,6 +308,8 @@ struct VanEntryEditorView: View {
             coordinate = entry.hasLocation ? CLLocationCoordinate2D(latitude: entry.latitude, longitude: entry.longitude) : nil
             hasWofExpiry = entry.wofExpiry != nil
             if let expiry = entry.wofExpiry { wofExpiry = expiry }
+            hasRegoExpiry = entry.regoExpiry != nil
+            if let expiry = entry.regoExpiry { regoExpiry = expiry }
             rucValidToKm = entry.rucValidToKm
             photoData = entry.photoData
         } else {
@@ -382,6 +404,7 @@ struct VanEntryEditorView: View {
         target.latitude = coordinate?.latitude ?? 0
         target.longitude = coordinate?.longitude ?? 0
         target.wofExpiry = (kind == .wof && hasWofExpiry) ? wofExpiry : nil
+        target.regoExpiry = (kind == .insurance && hasRegoExpiry) ? regoExpiry : nil
         target.rucValidToKm = kind == .ruc ? rucValidToKm : nil
         target.photoData = photoData
         if entry == nil { context.insert(target) }

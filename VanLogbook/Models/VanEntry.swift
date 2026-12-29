@@ -27,6 +27,8 @@ final class VanEntry {
     var longitude: Double
     /// For a WOF: when the new warrant runs out.
     var wofExpiry: Date?
+    /// For insurance & rego: when the rego runs out.
+    var regoExpiry: Date?
     /// For RUC: the odometer reading the licence is valid to.
     var rucValidToKm: Int?
     /// Receipt or pump photo.
@@ -48,6 +50,7 @@ final class VanEntry {
         latitude: Double = 0,
         longitude: Double = 0,
         wofExpiry: Date? = nil,
+        regoExpiry: Date? = nil,
         rucValidToKm: Int? = nil,
         photoData: Data? = nil
     ) {
@@ -65,6 +68,7 @@ final class VanEntry {
         self.latitude = latitude
         self.longitude = longitude
         self.wofExpiry = wofExpiry
+        self.regoExpiry = regoExpiry
         self.rucValidToKm = rucValidToKm
         self.photoData = photoData
         self.createdAt = .now
@@ -195,5 +199,6 @@ struct VanStats {
     }
 
     var wofExpiry: Date? { entries.last { $0.kind == .wof && $0.wofExpiry != nil }?.wofExpiry }
+    var regoExpiry: Date? { entries.last { $0.kind == .insurance && $0.regoExpiry != nil }?.regoExpiry }
     var rucValidToKm: Int? { entries.last { $0.kind == .ruc && $0.rucValidToKm != nil }?.rucValidToKm }
 }
