@@ -3,7 +3,7 @@ import SwiftData
 import UniformTypeIdentifiers
 
 /// Export the logbook as JSON (with photos it's a full backup) and restore it.
-/// Matters on a free Apple ID: deleting the app deletes the logbook.
+/// Matters because the data is only on the phone: deleting the app deletes the logbook.
 struct ExportView: View {
     let stays: [Stay]
     @Environment(\.modelContext) private var context
@@ -60,7 +60,7 @@ struct ExportView: View {
                 }
 
                 Section {
-                    Label("Reinstalling from Xcode when the 7-day signing runs out keeps your data. Deleting the app does not.",
+                    Label("Updating the app keeps your data. Deleting the app erases it, so export a backup first.",
                           systemImage: "info.circle")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -115,7 +115,7 @@ struct ExportView: View {
         } header: {
             Text("Auto-backup")
         } footer: {
-            Text("Pick a folder once, ideally in iCloud Drive. After every change the app saves \(AutoBackup.fileName) there, photos included. To restore, use that file below.")
+            Text("Pick a folder once, ideally in iCloud Drive. After every change the app saves \(AutoBackup.fileName) there, photos included. If the folder already holds a backup, a dated copy of it is kept. To restore, use that file below.")
         }
     }
 

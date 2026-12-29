@@ -1295,12 +1295,12 @@
         }
       }
     },
-    "Pick a folder once, ideally in iCloud Drive. After every change the app saves %@ there, photos included. To restore, use that file below." : {
+    "Pick a folder once, ideally in iCloud Drive. After every change the app saves %@ there, photos included. If the folder already holds a backup, a dated copy of it is kept. To restore, use that file below." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisis un dossier une fois, idéalement dans iCloud Drive. Après chaque modification, l’app y enregistre %@, photos comprises. Pour restaurer, utilise ce fichier ci-dessous."
+            "value" : "Choisis un dossier une fois, idéalement dans iCloud Drive. Après chaque modification, l’app y enregistre %@, photos comprises. Si le dossier contient déjà une sauvegarde, une copie datée est gardée. Pour restaurer, utilise ce fichier ci-dessous."
           }
         }
       }
@@ -1475,12 +1475,12 @@
         }
       }
     },
-    "Reinstalling from Xcode when the 7-day signing runs out keeps your data. Deleting the app does not." : {
+    "Updating the app keeps your data. Deleting the app erases it, so export a backup first." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réinstaller depuis Xcode quand la signature de 7 jours expire garde tes données. Supprimer l’app les efface."
+            "value" : "Mettre l’app à jour garde tes données. Supprimer l’app les efface, alors exporte d’abord une sauvegarde."
           }
         }
       }

@@ -17,6 +17,10 @@ final class AutoBackup: ObservableObject {
     private let defaults = UserDefaults.standard
     private let bookmarkKey = "autoBackupFolderBookmark"
     private let lastBackupKey = "autoBackupLastDate"
+    /// Set when a folder is picked, cleared after the first good write there. A
+    /// freshly reinstalled app has an empty logbook, and picking the old folder
+    /// must not replace the only good backup with it.
+    private let keepExistingKey = "autoBackupKeepExisting"
     private var pending: Task<Void, Never>?
 
     var isOn: Bool { defaults.data(forKey: bookmarkKey) != nil }
@@ -32,6 +36,7 @@ final class AutoBackup: ObservableObject {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
             let bookmark = try url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+            defaults.set(true, forKey: keepExistingKey)
             defaults.set(bookmark, forKey: bookmarkKey)
             folderName = url.lastPathComponent
             lastError = nil
@@ -69,9 +74,12 @@ final class AutoBackup: ObservableObject {
             let vanEntries = try context.fetch(FetchDescriptor<VanEntry>(sortBy: [SortDescriptor(\.date)]))
             let data = try LogbookFile.make(from: stays, vanEntries: vanEntries, includePhotos: true).data
             let target = folder.appendingPathComponent(Self.fileName)
+            let keepExisting = defaults.bool(forKey: keepExistingKey)
             try await Task.detached(priority: .utility) {
+                if keepExisting { try Self.keepCopy(of: target, in: folder) }
                 try Self.write(data, to: target, in: folder)
             }.value
+            if keepExisting { defaults.set(false, forKey: keepExistingKey) }
             let now = Date.now
             lastBackup = now
             defaults.set(now, forKey: lastBackupKey)
@@ -94,6 +102,32 @@ final class AutoBackup: ObservableObject {
             if scoped { url.stopAccessingSecurityScopedResource() }
         }
         return url
+    }
+
+    /// Copies a backup that is already in the folder to a dated file next to it.
+    /// Throws if it exists but can't be read (e.g. still in iCloud while offline),
+    /// so the caller never overwrites a backup it couldn't keep.
+    nonisolated private static func keepCopy(of target: URL, in folder: URL) throws {
+        let scoped = folder.startAccessingSecurityScopedResource()
+        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
+        var coordinationError: NSError?
+        var result: Result<Data, Error>?
+        NSFileCoordinator().coordinate(readingItemAt: target, options: [], error: &coordinationError) { url in
+            result = Result { try Data(contentsOf: url) }
+        }
+        let existing: Data
+        do {
+            if let coordinationError { throw coordinationError }
+            guard let result else { throw CocoaError(.fileReadUnknown) }
+            existing = try result.get()
+        } catch CocoaError.fileReadNoSuchFile, CocoaError.fileNoSuchFile {
+            return
+        }
+        let stamp = DateFormatter()
+        stamp.locale = Locale(identifier: "en_US_POSIX")
+        stamp.dateFormat = "yyyy-MM-dd HH.mm.ss"
+        let name = "van-logbook-backup kept \(stamp.string(from: .now)).json"
+        try write(existing, to: folder.appendingPathComponent(name), in: folder)
     }
 
     /// Coordinated, atomic write so iCloud Drive and other providers see a whole file.
