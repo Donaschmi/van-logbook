@@ -25,6 +25,15 @@ check("receipt litres", near(receipt.litres, 32.15))
 check("receipt price", near(receipt.pricePerLitre, 2.199))
 check("receipt consistent", receipt.consistent)
 
+// Petrol: the octane number (91, 95) must not be read as a price or an amount.
+let petrol = FuelTextParser.parse(lines: [
+    "Pump 5 Unleaded 91", "40.12 L @ 265.9 c/L", "TOTAL $106.68", "GST INCL 13.91",
+])
+check("petrol total", near(petrol.total, 106.68))
+check("petrol litres", near(petrol.litres, 40.12))
+check("petrol price", near(petrol.pricePerLitre, 2.659))
+check("petrol consistent", petrol.consistent)
+
 // Unlabelled LCD digits in a column.
 let lcd = FuelTextParser.parse(lines: ["61.45", "22.35", "2.749"])
 check("lcd total", near(lcd.total, 61.45))

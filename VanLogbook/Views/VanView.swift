@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// The L300: fuel, services, repairs, running costs and reminders.
+/// The user's van, any make or model: fuel, services, repairs, running costs and reminders.
 struct VanView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \VanEntry.date, order: .reverse) private var entries: [VanEntry]
@@ -136,7 +136,7 @@ struct VanView: View {
                 } header: {
                     Text("Service interval")
                 } footer: {
-                    Text("Counted from the last service you logged. Older diesels like the L300 often do oil changes every 5,000 km.")
+                    Text("Counted from the last service you logged. The right interval depends on your van: check its handbook or ask your mechanic.")
                 }
             }
             .navigationTitle("Reminders")
