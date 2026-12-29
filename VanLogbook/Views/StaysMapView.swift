@@ -64,7 +64,7 @@ struct StaysMapView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Text(Counted.nights(visibleStays.count)).font(.subheadline).foregroundStyle(.secondary)
+                    Text(Counted.nights(visibleStays.count)).font(.subheadline).foregroundStyle(.secondary).fixedSize()
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
