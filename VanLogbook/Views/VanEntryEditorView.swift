@@ -105,11 +105,15 @@ struct VanEntryEditorView: View {
                 }
 
                 if kind == .wof {
-                    Section("Warrant of fitness") {
+                    Section {
                         Toggle("Has an expiry date", isOn: $hasWofExpiry)
                         if hasWofExpiry {
                             DatePicker("Valid until", selection: $wofExpiry, displayedComponents: .date)
                         }
+                    } header: {
+                        Text("Warrant of fitness")
+                    } footer: {
+                        Text("You get a reminder 2 weeks before the WOF runs out, or the next morning if it's sooner than that.")
                     }
                 }
 

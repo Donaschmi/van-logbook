@@ -2181,6 +2181,16 @@
         }
       }
     },
+    "WOF runs out soon" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le WOF expire bientôt"
+          }
+        }
+      }
+    },
     "WOF until %@" : {
       "localizations" : {
         "fr" : {
@@ -2197,6 +2207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu reçois un rappel 2 semaines avant l’expiration de la rego, ou le lendemain matin si c’est plus proche."
+          }
+        }
+      }
+    },
+    "You get a reminder 2 weeks before the WOF runs out, or the next morning if it's sooner than that." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu reçois un rappel 2 semaines avant l’expiration du WOF, ou le lendemain matin si c’est plus proche."
           }
         }
       }
