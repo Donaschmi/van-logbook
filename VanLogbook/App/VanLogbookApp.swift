@@ -7,6 +7,9 @@ struct VanLogbookApp: App {
     // Local, on-device store only. No iCloud entitlement, so nothing syncs.
     let container: ModelContainer = {
         do {
+            #if DEBUG
+            if Screenshots.isActive { return try Screenshots.makeContainer() }
+            #endif
             return try ModelContainer(for: Stay.self, VanEntry.self)
         } catch {
             fatalError("Couldn't open the logbook store: \(error)")
@@ -32,16 +35,31 @@ struct VanLogbookApp: App {
 }
 
 struct ContentView: View {
+    enum Tab { case logbook, map, van, spend }
+
+    #if DEBUG
+    @State private var tab = Screenshots.startTab
+    #else
+    @State private var tab = Tab.logbook
+    #endif
+
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             StayListView()
                 .tabItem { Label("Logbook", systemImage: "book.closed") }
+                .tag(Tab.logbook)
             StaysMapView()
                 .tabItem { Label("Map", systemImage: "map") }
+                .tag(Tab.map)
             VanView()
                 .tabItem { Label("Van", systemImage: "fuelpump") }
+                .tag(Tab.van)
             SpendView()
                 .tabItem { Label("Spend", systemImage: "chart.bar") }
+                .tag(Tab.spend)
         }
+        #if DEBUG
+        .modifier(ScreenshotSheet())
+        #endif
     }
 }
