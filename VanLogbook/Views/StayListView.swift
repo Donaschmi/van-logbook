@@ -7,6 +7,7 @@ struct StayListView: View {
     @State private var showingNew = false
     @State private var showingExport = false
     @State private var showingReminder = false
+    @State private var showingAbout = false
 
     var body: some View {
         NavigationStack {
@@ -49,6 +50,9 @@ struct StayListView: View {
                         Button { showingReminder = true } label: {
                             Label("Evening reminder", systemImage: "bell")
                         }
+                        Button { showingAbout = true } label: {
+                            Label("About & privacy", systemImage: "info.circle")
+                        }
                     } label: {
                         Label("Settings", systemImage: "gearshape")
                     }
@@ -57,6 +61,7 @@ struct StayListView: View {
             .sheet(isPresented: $showingNew) { StayEditorView(stay: nil) }
             .sheet(isPresented: $showingExport) { ExportView(stays: stays) }
             .sheet(isPresented: $showingReminder) { EveningReminderView() }
+            .sheet(isPresented: $showingAbout) { AboutView() }
         }
     }
 

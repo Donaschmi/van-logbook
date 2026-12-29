@@ -2260,6 +2260,72 @@
           }
         }
       }
+    },
+    "About & privacy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos et confidentialité"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "Help & contact" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide et contact"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Your logbook stays on this iPhone, and in the backups you choose to make. There is no account, no ads and no tracking. When you're online, Apple's services load the map and look up place names from a spot's position." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton carnet reste sur cet iPhone et dans les sauvegardes que tu choisis de faire. Pas de compte, pas de pub, pas de suivi. Quand tu as du réseau, les services d’Apple chargent la carte et trouvent les noms de lieux à partir de la position du spot."
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

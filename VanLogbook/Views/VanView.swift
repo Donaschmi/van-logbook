@@ -59,6 +59,9 @@ struct VanView: View {
             .sheet(item: $editing) { entry in VanEntryEditorView(entry: entry, kind: entry.kind) }
             .sheet(isPresented: $showSettings) { settings }
             .task(id: reminderKey) {
+                #if DEBUG
+                if Screenshots.isActive { return } // No permission prompt in the pictures.
+                #endif
                 await Reminders.refresh(wofExpiry: stats.wofExpiry,
                                         regoExpiry: stats.regoExpiry,
                                         nextServiceDate: stats.nextServiceDate(months: serviceIntervalMonths))

@@ -44,13 +44,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Take a photo of tonight's spot for your logbook."
+            "value" : "Tiki Tour uses the camera when you photograph a spot for your logbook, or a fuel receipt, pump screen or odometer to read its numbers."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prends en photo le spot de la nuit pour ton carnet."
+            "value" : "Tiki Tour utilise l’appareil photo quand tu photographies un spot pour ton carnet, ou un ticket, une pompe ou le compteur pour en lire les chiffres."
           }
         }
       }
@@ -62,13 +62,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Tiki Tour saves the GPS position of each night's spot and shows it on your map."
+            "value" : "Tiki Tour uses your position when you log a night or a van cost, to save where it was and show it on your map."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiki Tour enregistre la position GPS de chaque spot et l’affiche sur ta carte."
+            "value" : "Tiki Tour utilise ta position quand tu notes une nuit ou une dépense du van, pour enregistrer l’endroit et l’afficher sur ta carte."
           }
         }
       }

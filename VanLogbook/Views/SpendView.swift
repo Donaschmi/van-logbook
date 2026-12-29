@@ -129,7 +129,7 @@ struct SpendView: View {
             StatTile(title: "Nights", value: total.formatted(.currency(code: "NZD")))
             StatTile(title: "Van", value: vanTotal.formatted(.currency(code: "NZD")))
             StatTile(title: "Per night", value: averagePerNight.formatted(.currency(code: "NZD")))
-            StatTile(title: "Free nights", value: "\(freeNights) of \(filtered.count)")
+            StatTile(title: "Free nights", value: String(localized: "\(freeNights) of \(filtered.count)"))
         }
     }
 
