@@ -1,52 +1,101 @@
+<div align="center">
+
+<img src="docs/social.png" width="720" alt="Tiki Tour: a campervan parked in front of mountains and a lake at sunset">
+
 # Tiki Tour
 
-(Kiwi slang for the scenic, roundabout way.) The Xcode project, bundle id and backup file keep
-the original `VanLogbook` / `van-logbook` names so existing data and backups keep working.
+**Remember where you slept, what it cost, and what the van needs next.**
 
-Offline logbook for nights in the van: GPS spot, cost (NZD), facilities, rating, photo and notes.
-Map of every stay (with route line) and spend per day, per region and per type of spot.
+An offline iPhone logbook for van life in New Zealand, in English and French.
 
-**Van tab (L300):** fuel, services, repairs, WOF, RUC, insurance. Scan the pump screen or a fuel
-receipt and on-device text recognition (Vision) fills in total, litres and $/L, checking that
-litres × price ≈ total; the odometer can be read from a photo too. Shows L/100 km (full-to-full),
-cost per km, and reminders for the next service (km or months), WOF expiry and RUC distance left.
-Date reminders are local notifications, which work on a free Apple ID.
+[Website](https://donaschmi.github.io/van-logbook/) · [Is it safe?](#is-it-safe) · [Build it](#build-it-yourself) · [Support](#support)
 
-## Run it on your iPhone (free Apple ID)
+</div>
 
-1. Open `VanLogbook.xcodeproj` in Xcode 16 or later.
-2. Select the **VanLogbook** target › **Signing & Capabilities** › Team: your *Personal Team*.
-   If Xcode says the bundle ID is taken, change `com.donaschmi.vanlogbook` to anything unique.
-3. Plug in the iPhone (Developer Mode on: Settings › Privacy & Security › Developer Mode), pick it as the run destination, press Run.
-4. First launch only: Settings › General › VPN & Device Management › trust your developer certificate.
+> [!NOTE]
+> Tiki Tour isn't on the App Store or TestFlight yet. For now, you can [build it yourself](#build-it-yourself).
 
-Needs iOS 17+. No iCloud, push or other paid capabilities, so a Personal Team can sign it.
+## What it does
 
-## The 7-day thing
+- **Logbook:** save each night with its location, cost, facilities, rating, photo and notes.
+- **Map:** see your nights and van stops, joined by your route.
+- **Van:** photograph a fuel receipt to fill in the numbers. Track fuel use, services, repairs, WOF and road user charges, with reminders.
+- **Spend:** see where the money goes by day, region and type of cost.
+- **Backup:** save everything to a file, or let the app keep a backup up to date in a folder you choose.
 
-Free provisioning expires after 7 days and the app stops opening. Plug in and press Run again:
-that reinstalls over the top and **keeps your data**. Deleting the app deletes the logbook, so
-use **Logbook › Backup** (photos included) now and then and keep the JSON in Files or on your laptop.
-**Backup › Restore from backup file…** brings it back; nights already in the logbook are skipped.
-Better: **Backup › Choose a backup folder…** (e.g. in iCloud Drive) once, and the app rewrites `van-logbook-backup.json` there a few seconds after every change.
+*Tiki tour* is Kiwi slang for taking the scenic, roundabout way.
 
-## What works offline
+## Is it safe?
 
-- Logging a night, GPS fix (slower first fix without signal), photos, stats: fully offline.
-- Region: looked up with Apple's geocoder when online; offline it guesses the nearest region
-  (editable). Place name is only suggested when online.
-- Map: pins and route always show; the base map tiles need data unless that area is cached.
+The full source code is here so you can check for yourself.
 
-## Languages
+- **No account, ads or tracking.** There is no Tiki Tour server.
+- **Your logbook stays on your iPhone.** The app copies it elsewhere only when you export it or choose a backup folder. Your iPhone's own backups may include it too.
+- **No third-party code.** The app uses only Apple's own frameworks.
+- **Apple's services do the online part.** When you have signal, they load the map and turn coordinates into place names.
 
-English and French, following the iPhone's language. Texts live in `VanLogbook/Localizable.xcstrings`
-(and `InfoPlist.xcstrings` for permission prompts); Xcode adds new strings there on build.
-To try French without changing the phone: Product › Scheme › Edit Scheme › Run › App Language.
+The app asks for these permissions, and only when you use the feature:
 
-## Layout
+| Permission | Why |
+|---|---|
+| Location | Save where you slept or filled up |
+| Camera | Photograph a spot, receipt or odometer |
+| Notifications | Send evening, WOF and service reminders |
 
-- `Models/` SwiftData `Stay` and `VanEntry` models, van stats, camp types, facilities, NZ regions
-- `Services/` one-shot GPS, region lookup, photo downscaling, JSON export
-- `Views/` logbook list, editor, detail, map, spend charts, export
+## Does it work without signal?
 
-The export JSON (`StayRecord`) is the hook for later Jekyll / PolarSteps export.
+Yes. Logging, photos, receipt scanning and spending all work offline. GPS does too, though it can take longer to find you.
+
+Without signal, the map may have no background, place names aren't suggested, and the region is a best guess that you can correct.
+
+## Build it yourself
+
+You need a Mac with Xcode 16 or later, an iPhone with iOS 17 or later, and a free Apple ID.
+
+1. Clone this repository and open `VanLogbook.xcodeproj`.
+2. Under **Signing & Capabilities**, choose your own team and change the bundle identifier to something unique.
+3. Plug in your iPhone and turn on **Settings › Privacy & Security › Developer Mode**.
+4. Select your iPhone in Xcode and press **Run**.
+5. If iOS asks, trust your certificate in **Settings › General › VPN & Device Management**.
+
+> [!IMPORTANT]
+> With a free Apple ID, the app stops opening after 7 days. Press **Run** again to renew it and keep your data. Don't delete the app without a backup, because that deletes your logbook.
+
+<details>
+<summary><b>Notes for developers</b></summary>
+
+The app is built with SwiftUI, SwiftData, MapKit, Swift Charts and Vision.
+
+| Folder | Contents |
+|---|---|
+| `VanLogbook/Models` | Nights, van entries, running-cost stats, NZ regions |
+| `VanLogbook/Services` | GPS, region lookup, receipt scanning, reminders, backup |
+| `VanLogbook/Views` | The screens |
+| `Tests/FuelParserCheck` | Checks for the receipt and odometer reader |
+| `docs` | The website |
+
+The project and backup files keep the app's original name, `VanLogbook`, so existing backups still work.
+
+To run the receipt reader checks on a Mac:
+
+```sh
+swiftc VanLogbook/Services/FuelTextParser.swift Tests/FuelParserCheck/main.swift -o /tmp/fuelcheck && /tmp/fuelcheck
+```
+
+Translations are in `VanLogbook/Localizable.xcstrings` and `VanLogbook/InfoPlist.xcstrings`.
+
+</details>
+
+## Contributing
+
+Found a bug or have an idea? [Open an issue](https://github.com/Donaschmi/van-logbook/issues). Please do that before writing code, so we can agree on the change and how your contribution is licensed.
+
+## Support
+
+If you like Tiki Tour, you can [buy me a coffee](https://buymeacoffee.com/donaschmi).
+
+## License
+
+Copyright © 2026 Donatien Schmitz. You may use, change and share this code for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Commercial use needs my permission.
+
+That makes the project source-available rather than open source in the strict sense. The website's font, Overpass, has its own [license](docs/fonts/LICENSE.txt).
