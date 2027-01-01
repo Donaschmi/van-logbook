@@ -8,18 +8,19 @@
 
 An offline iPhone logbook for van life in New Zealand, in English and French.
 
-[Website](https://donaschmi.github.io/van-logbook/) · [Is it safe?](#is-it-safe) · [Build it](#build-it-yourself) · [Support](#support)
+**[Download on the App Store](https://apps.apple.com/app/id6853418348)**
+
+[Website](https://donaschmi.github.io/van-logbook/) · [Is it safe?](#is-it-safe) · [Help](https://donaschmi.github.io/van-logbook/support/) · [Privacy policy](https://donaschmi.github.io/van-logbook/privacy/)
 
 </div>
 
-> [!NOTE]
-> Tiki Tour isn't on the App Store or TestFlight yet. For now, you can [build it yourself](#build-it-yourself).
+Tiki Tour is free, for iPhones with iOS 17 or later. On the App Store it's called **Tiki Tour: Van Life Logbook**. It isn't available in EU countries yet.
 
 ## What it does
 
 - **Logbook:** save each night with its location, cost, facilities, rating, photo and notes.
 - **Map:** see your nights and van stops, joined by your route.
-- **Van:** photograph a fuel receipt to fill in the numbers. Track fuel use, services, repairs, WOF and road user charges, with reminders.
+- **Van:** photograph a fuel receipt to fill in the numbers. Track fuel use, services, repairs, road user charges, WOF and rego, with reminders.
 - **Spend:** see where the money goes by day, region and type of cost.
 - **Backup:** save everything to a file, or let the app keep a backup up to date in a folder you choose.
 
@@ -40,7 +41,7 @@ The app asks for these permissions, and only when you use the feature:
 |---|---|
 | Location | Save where you slept or filled up |
 | Camera | Photograph a spot, receipt or odometer |
-| Notifications | Send evening, WOF and service reminders |
+| Notifications | Send evening, WOF, rego and service reminders |
 
 ## Does it work without signal?
 
@@ -50,7 +51,7 @@ Without signal, the map may have no background, place names aren't suggested, an
 
 ## Build it yourself
 
-You need a Mac with Xcode 16 or later, an iPhone with iOS 17 or later, and a free Apple ID.
+You don't need this to use the app, but you can build it from the source if you prefer. You need a Mac with Xcode 16 or later, an iPhone with iOS 17 or later, and a free Apple ID.
 
 1. Clone this repository and open `VanLogbook.xcodeproj`.
 2. Under **Signing & Capabilities**, choose your own team and change the bundle identifier to something unique.
@@ -88,7 +89,7 @@ Translations are in `VanLogbook/Localizable.xcstrings` and `VanLogbook/InfoPlist
 
 ## Contributing
 
-Found a bug or have an idea? [Open an issue](https://github.com/Donaschmi/van-logbook/issues). Please do that before writing code, so we can agree on the change and how your contribution is licensed.
+Found a bug or have an idea? [Open an issue](https://github.com/Donaschmi/van-logbook/issues). Issues are public, so leave out your locations, private photos and backup files. Please open an issue before writing code too, so we can agree on the change and how your contribution is licensed.
 
 ## Support
 
