@@ -8,13 +8,13 @@
 
 An offline iPhone logbook for van life in New Zealand, in English and French.
 
-**[Download on the App Store](https://apps.apple.com/app/idAPP_ID)**
+**[Download on the App Store](https://apps.apple.com/app/id6853418348)**
 
 [Website](https://donaschmi.github.io/van-logbook/) · [Is it safe?](#is-it-safe) · [Help](https://donaschmi.github.io/van-logbook/support/) · [Privacy policy](https://donaschmi.github.io/van-logbook/privacy/)
 
 </div>
 
-Tiki Tour is free, for iPhones with iOS 17 or later. On the App Store it's called **Tiki Tour: Van Life Logbook**.
+Tiki Tour is free, for iPhones with iOS 17 or later. On the App Store it's called **Tiki Tour: Van Life Logbook**. It isn't available in EU countries yet.
 
 ## What it does
 
