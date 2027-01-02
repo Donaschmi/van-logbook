@@ -8,6 +8,7 @@ struct ExportView: View {
     let stays: [Stay]
     @Environment(\.modelContext) private var context
     @Query(sort: \VanEntry.date) private var vanEntries: [VanEntry]
+    @Query(sort: \Expense.date) private var expenses: [Expense]
     @Environment(\.dismiss) private var dismiss
     @State private var includePhotos = true
     @State private var file: LogbookFile?
@@ -23,11 +24,11 @@ struct ExportView: View {
             Form {
                 autoBackupSection
 
-                if !stays.isEmpty || !vanEntries.isEmpty {
+                if !stays.isEmpty || !vanEntries.isEmpty || !expenses.isEmpty {
                     Section {
                         Toggle("Include photos", isOn: $includePhotos)
                         if let file {
-                            ShareLink(item: file, preview: SharePreview("Tiki Tour (\(stays.count) nights, \(vanEntries.count) van costs)")) {
+                            ShareLink(item: file, preview: SharePreview("Tiki Tour (\(stays.count) nights, \(vanEntries.count + expenses.count) costs)")) {
                                 Label("Share \(ByteCountFormatter.string(fromByteCount: Int64(file.data.count), countStyle: .file)) file",
                                       systemImage: "square.and.arrow.up")
                             }
@@ -40,6 +41,17 @@ struct ExportView: View {
                         Text("Export")
                     } footer: {
                         Text("With photos it's a full backup: save it to Files or AirDrop it to your laptop. Without photos the file is small and easy to reuse for your blog.")
+                    }
+                }
+
+                if !stays.isEmpty || !vanEntries.isEmpty || !expenses.isEmpty {
+                    Section {
+                        ShareLink(item: CostsTable(stays: stays, vanEntries: vanEntries, expenses: expenses),
+                                  preview: SharePreview("tiki-tour-costs.csv")) {
+                            Label("Share the costs as a spreadsheet", systemImage: "tablecells")
+                        }
+                    } footer: {
+                        Text("A CSV file for Numbers, Excel or Google Sheets, with one line per night and per cost. It can't be restored: use the export above as a backup.")
                     }
                 }
 
@@ -125,9 +137,9 @@ struct ExportView: View {
     }
 
     private func build() {
-        guard !stays.isEmpty || !vanEntries.isEmpty else { return }
+        guard !stays.isEmpty || !vanEntries.isEmpty || !expenses.isEmpty else { return }
         do {
-            file = try LogbookFile.make(from: stays, vanEntries: vanEntries, includePhotos: includePhotos)
+            file = try LogbookFile.make(from: stays, vanEntries: vanEntries, expenses: expenses, includePhotos: includePhotos)
             errorMessage = nil
         } catch {
             file = nil

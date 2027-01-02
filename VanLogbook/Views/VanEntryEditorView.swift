@@ -30,6 +30,8 @@ struct VanEntryEditorView: View {
     /// Off by default: the same entry type is used for insurance alone.
     @State private var hasRegoExpiry = false
     @State private var regoExpiry = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
+    @State private var hasSelfContainedExpiry = true
+    @State private var selfContainedExpiry = Calendar.current.date(byAdding: .year, value: 4, to: .now) ?? .now
     @State private var rucValidToKm: Int?
     @State private var photoData: Data?
 
@@ -117,6 +119,14 @@ struct VanEntryEditorView: View {
                         Toggle("Has an expiry date", isOn: $hasWofExpiry)
                         if hasWofExpiry {
                             DatePicker("Valid until", selection: $wofExpiry, displayedComponents: .date)
+                            LabeledContent("Valid for") {
+                                HStack {
+                                    Button("1 year") { setWofExpiry(years: 1) }
+                                    Button("2 years") { setWofExpiry(years: 2) }
+                                }
+                                // Without a style of their own, a tap on the row presses both.
+                                .buttonStyle(.bordered)
+                            }
                         }
                     } header: {
                         Text("Warrant of fitness")
@@ -138,6 +148,19 @@ struct VanEntryEditorView: View {
                     }
                 }
 
+                if kind == .selfContainment {
+                    Section {
+                        Toggle("Has an expiry date", isOn: $hasSelfContainedExpiry)
+                        if hasSelfContainedExpiry {
+                            DatePicker("Valid until", selection: $selfContainedExpiry, displayedComponents: .date)
+                        }
+                    } header: {
+                        Text("Green warrant")
+                    } footer: {
+                        Text("Use the date on your warrant card: it lasts 4 years at most. You get a reminder 4 weeks before it runs out, or the next morning if it's sooner than that.")
+                    }
+                }
+
                 if kind == .ruc {
                     Section {
                         HStack {
@@ -148,7 +171,7 @@ struct VanEntryEditorView: View {
                     } header: {
                         Text("RUC licence")
                     } footer: {
-                        Text("The odometer reading printed on the licence.")
+                        Text("The odometer reading printed on the licence. You get a reminder around 500 km before it, estimated from your odometer readings.")
                     }
                 }
 
@@ -285,6 +308,7 @@ struct VanEntryEditorView: View {
         case .wof: String(localized: "e.g. WOF at VTNZ")
         case .ruc: String(localized: "e.g. 2,000 km RUC")
         case .insurance: String(localized: "e.g. Third party insurance")
+        case .selfContainment: String(localized: "e.g. Green warrant inspection")
         default: String(localized: "What was it?")
         }
     }
@@ -319,6 +343,8 @@ struct VanEntryEditorView: View {
             if let expiry = entry.wofExpiry { wofExpiry = expiry }
             hasRegoExpiry = entry.regoExpiry != nil
             if let expiry = entry.regoExpiry { regoExpiry = expiry }
+            hasSelfContainedExpiry = entry.selfContainedExpiry != nil
+            if let expiry = entry.selfContainedExpiry { selfContainedExpiry = expiry }
             rucValidToKm = entry.rucValidToKm
             photoData = entry.photoData
         } else {
@@ -332,6 +358,10 @@ struct VanEntryEditorView: View {
         if placeName.isEmpty, let name = await RegionResolver.resolve(location).placeName {
             placeName = name
         }
+    }
+
+    private func setWofExpiry(years: Int) {
+        wofExpiry = Calendar.current.date(byAdding: .year, value: years, to: date) ?? wofExpiry
     }
 
     private func fillCost() {
@@ -417,6 +447,7 @@ struct VanEntryEditorView: View {
         target.longitude = coordinate?.longitude ?? 0
         target.wofExpiry = (kind == .wof && hasWofExpiry) ? wofExpiry : nil
         target.regoExpiry = (kind == .insurance && hasRegoExpiry) ? regoExpiry : nil
+        target.selfContainedExpiry = (kind == .selfContainment && hasSelfContainedExpiry) ? selfContainedExpiry : nil
         target.rucValidToKm = kind == .ruc ? rucValidToKm : nil
         target.photoData = photoData
         if entry == nil { context.insert(target) }

@@ -37,10 +37,10 @@ jobs:
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
           xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/VanLogbook.app
           lang=${{ matrix.lang }}
-          for screen in logbook map van spend night fuel; do
+          for screen in logbook map van spend night fuel cost warrant detail summary budget wof; do
             xcrun simctl launch --terminate-running-process "$id" com.donaschmi.vanlogbook \
               -screenshot "$screen" -AppleLanguages "($lang)" -AppleLocale "${lang}_NZ"
-            if [ "$screen" = map ]; then sleep 40; else sleep 12; fi
+            if [ "$screen" = map ] || [ "$screen" = summary ]; then sleep 40; else sleep 12; fi
             xcrun simctl io "$id" screenshot "shots/$lang-$screen.png"
           done
           sips -g pixelWidth -g pixelHeight "shots/$lang-logbook.png"

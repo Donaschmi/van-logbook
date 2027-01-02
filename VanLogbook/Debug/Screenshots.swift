@@ -4,10 +4,10 @@ import SwiftData
 import UIKit
 
 /// App Store screenshots with a made-up trip. Launch a debug build with
-/// `-screenshot logbook` (or map, van, spend, night, fuel): the app then uses an
+/// `-screenshot logbook` (or map, van, spend, night, fuel, cost, warrant, detail, summary, budget, wof): the app then uses an
 /// in-memory logbook, so nothing real is read or changed. Not in release builds.
 enum Screenshots {
-    enum Screen: String { case logbook, map, van, spend, night, fuel }
+    enum Screen: String { case logbook, map, van, spend, night, fuel, cost, warrant, detail, summary, budget, wof }
 
     static let screen = UserDefaults.standard.string(forKey: "screenshot").flatMap(Screen.init(rawValue:))
     static var isActive: Bool { screen != nil }
@@ -15,18 +15,19 @@ enum Screenshots {
     static var startTab: ContentView.Tab {
         switch screen {
         case .map: .map
-        case .van, .fuel: .van
-        case .spend: .spend
+        case .van, .fuel, .warrant, .wof: .van
+        case .spend, .cost, .budget: .spend
         default: .logbook
         }
     }
 
     static func makeContainer() throws -> ModelContainer {
-        let container = try ModelContainer(for: Stay.self, VanEntry.self,
+        let container = try ModelContainer(for: Stay.self, VanEntry.self, Expense.self,
                                            configurations: ModelConfiguration(isStoredInMemoryOnly: true))
         let context = ModelContext(container)
         for stay in stays { context.insert(stay) }
         for entry in vanEntries { context.insert(entry) }
+        for expense in expenses { context.insert(expense) }
         try context.save()
         return container
     }
@@ -69,10 +70,24 @@ enum Screenshots {
             VanEntry(date: daysAgo(21), kind: .wof, cost: 75, odometer: 218_400, placeName: "Auckland",
                      wofExpiry: Calendar.current.date(byAdding: .month, value: 5, to: .now)),
             VanEntry(date: daysAgo(20), kind: .ruc, cost: 170, odometer: 218_420, rucValidToKm: 221_400),
+            VanEntry(date: daysAgo(20), kind: .selfContainment, cost: 120, odometer: 218_420,
+                     selfContainedExpiry: Calendar.current.date(byAdding: .month, value: 40, to: .now)),
             fuel(19, 218_520, 48.20, 1.899, "Whangārei", -35.725, 174.323),
             fuel(13, 219_110, 55.46, 1.879, "Taupō", -38.690, 176.080),
             fuel(7, 219_690, 53.94, 1.919, "Westport", -41.754, 171.603),
             fuel(1, 220_260, 52.40, 1.899, "Twizel", -44.257, 170.099, photo: receipt),
+        ]
+    }
+
+    private static var expenses: [Expense] {
+        [
+            Expense(date: daysAgo(17), category: .groceries, cost: 74.60),
+            Expense(date: daysAgo(12), category: .transport, cost: 248, title: isFrench ? "Ferry du détroit de Cook" : "Cook Strait ferry"),
+            Expense(date: daysAgo(9), category: .groceries, cost: 88.15),
+            Expense(date: daysAgo(6), category: .laundry, cost: 12),
+            Expense(date: daysAgo(4), category: .activities, cost: 95, title: isFrench ? "Kayak" : "Kayak trip"),
+            Expense(date: daysAgo(3), category: .eatingOut, cost: 27.50, title: "Fish and chips"),
+            Expense(date: daysAgo(1), category: .groceries, cost: 63.40),
         ]
     }
 
@@ -109,15 +124,29 @@ struct ScreenshotSheet: ViewModifier {
     @Query(sort: \Stay.date, order: .reverse) private var stays: [Stay]
     @Query(sort: \VanEntry.date, order: .reverse) private var vanEntries: [VanEntry]
     @State private var stay: Stay?
+    @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     @State private var entry: VanEntry?
+    @State private var expense: Expense?
+    @State private var detail: Stay?
+    @State private var showingSummary = false
 
     func body(content: Content) -> some View {
         content
             .sheet(item: $stay) { StayEditorView(stay: $0) }
             .sheet(item: $entry) { VanEntryEditorView(entry: $0, kind: $0.kind) }
+            .sheet(item: $expense) { ExpenseEditorView(expense: $0) }
+            .sheet(item: $detail) { stay in NavigationStack { StayDetailView(stay: stay) } }
+            .sheet(isPresented: $showingSummary) { TripSummaryView() }
             .onAppear {
+                if Screenshots.screen == .detail { detail = stays.first }
+                if Screenshots.screen == .summary { showingSummary = true }
+                if Screenshots.screen == .wof { entry = vanEntries.first { $0.kind == .wof } }
+                // Kept in the simulator's settings, so take the other Spend picture first.
+                if Screenshots.screen == .budget { UserDefaults.standard.set(400.0, forKey: "weeklyBudget") }
                 if Screenshots.screen == .night { stay = stays.first }
                 if Screenshots.screen == .fuel { entry = vanEntries.first }
+                if Screenshots.screen == .warrant { entry = vanEntries.first { $0.kind == .selfContainment } }
+                if Screenshots.screen == .cost { expense = expenses.first }
             }
     }
 }

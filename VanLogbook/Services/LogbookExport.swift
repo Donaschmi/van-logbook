@@ -44,13 +44,14 @@ struct LogbookFile: Transferable {
     }
 
     @MainActor
-    static func make(from stays: [Stay], vanEntries: [VanEntry] = [], includePhotos: Bool) throws -> LogbookFile {
+    static func make(from stays: [Stay], vanEntries: [VanEntry], expenses: [Expense], includePhotos: Bool) throws -> LogbookFile {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let envelope = LogbookEnvelope(
             stays: stays.map { StayRecord($0, includePhoto: includePhotos) },
-            vanEntries: vanEntries.map { VanEntryRecord($0, includePhoto: includePhotos) }
+            vanEntries: vanEntries.map { VanEntryRecord($0, includePhoto: includePhotos) },
+            expenses: expenses.map(ExpenseRecord.init)
         )
         return LogbookFile(data: try encoder.encode(envelope))
     }
@@ -59,11 +60,35 @@ struct LogbookFile: Transferable {
 /// Top level of the export file.
 struct LogbookEnvelope: Codable {
     var app = "VanLogbook"
-    var version = 2
+    var version = 3
     var exportedAt = Date.now
     var stays: [StayRecord]
     /// Added in version 2; missing in older files.
     var vanEntries: [VanEntryRecord]? = nil
+    /// Added in version 3; missing in older files.
+    var expenses: [ExpenseRecord]? = nil
+}
+
+/// JSON shape for an everyday cost.
+struct ExpenseRecord: Codable {
+    var date: Date
+    var category: String
+    var cost: Double
+    var currency = "NZD"
+    var title: String
+    var notes: String
+
+    init(_ e: Expense) {
+        date = e.date
+        category = e.categoryRaw
+        cost = e.cost
+        title = e.title
+        notes = e.notes
+    }
+
+    func makeExpense() -> Expense {
+        Expense(date: date, category: ExpenseCategory(rawValue: category) ?? .other, cost: cost, title: title, notes: notes)
+    }
 }
 
 /// JSON shape for a van cost entry.
@@ -86,6 +111,8 @@ struct VanEntryRecord: Codable {
     var wofExpiry: Date?
     /// Missing in backups written before rego had an expiry date.
     var regoExpiry: Date?
+    /// Missing in backups written before version 3.
+    var selfContainedExpiry: Date?
     var rucValidToKm: Int?
     var photoJPEGBase64: String?
 
@@ -105,6 +132,7 @@ struct VanEntryRecord: Codable {
         longitude = e.hasLocation ? e.longitude : nil
         wofExpiry = e.wofExpiry
         regoExpiry = e.regoExpiry
+        selfContainedExpiry = e.selfContainedExpiry
         rucValidToKm = e.rucValidToKm
         photoJPEGBase64 = includePhoto ? e.photoData?.base64EncodedString() : nil
     }
@@ -126,6 +154,7 @@ struct VanEntryRecord: Codable {
             longitude: longitude ?? 0,
             wofExpiry: wofExpiry,
             regoExpiry: regoExpiry,
+            selfContainedExpiry: selfContainedExpiry,
             rucValidToKm: rucValidToKm,
             photoData: photoJPEGBase64.flatMap { Data(base64Encoded: $0) }
         )
@@ -194,8 +223,29 @@ enum LogbookImport {
             seenVan.insert(k)
             summary.added += 1
         }
+
+        // Two equal costs on one day are common (two coffees), so count them
+        // instead of only checking whether one is there.
+        var unmatched = Dictionary(grouping: try context.fetch(FetchDescriptor<Expense>())) {
+            expenseKey(date: $0.date, category: $0.categoryRaw, cost: $0.cost, title: $0.title)
+        }.mapValues(\.count)
+        for record in envelope.expenses ?? [] {
+            let k = expenseKey(date: record.date, category: record.category, cost: record.cost, title: record.title)
+            if let count = unmatched[k], count > 0 {
+                unmatched[k] = count - 1
+                summary.skipped += 1
+                continue
+            }
+            context.insert(record.makeExpense())
+            summary.added += 1
+        }
         try context.save()
         return summary
+    }
+
+    private static func expenseKey(date: Date, category: String, cost: Double, title: String) -> String {
+        let day = Calendar.current.startOfDay(for: date).timeIntervalSince1970
+        return String(format: "%.0f|%.2f|", day, cost) + "\(category)|\(title.lowercased())"
     }
 
     private static func vanKey(date: Date, kind: String, cost: Double, odometer: Int?) -> String {

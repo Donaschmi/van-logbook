@@ -395,16 +395,6 @@
         }
       }
     },
-    "Costs from the nights and van expenses you log show up here." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les dépenses de tes nuits et du van s’affichent ici."
-          }
-        }
-      }
-    },
     "Couldn't find the numbers. Try a closer photo without glare, or type them in." : {
       "localizations" : {
         "fr" : {
@@ -1031,16 +1021,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noter une nuit"
-          }
-        }
-      }
-    },
-    "Log a service, WOF, rego or RUC licence and the next due dates show up here." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Note un entretien, un WOF, une rego ou une licence RUC et les prochaines échéances s’afficheront ici."
           }
         }
       }
@@ -2087,16 +2067,6 @@
         }
       }
     },
-    "The odometer reading printed on the licence." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le kilométrage imprimé sur la licence."
-          }
-        }
-      }
-    },
     "Time" : {
       "localizations" : {
         "fr" : {
@@ -2243,22 +2213,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dépenses du van"
-          }
-        }
-      }
-    },
-    "Tiki Tour (%lld nights, %lld van costs)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Tiki Tour (%1$lld nights, %2$lld van costs)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiki Tour (%1$lld nuits, %2$lld dépenses van)"
           }
         }
       }
@@ -2515,6 +2469,770 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "Groceries" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courses"
+          }
+        }
+      }
+    },
+    "Eating out" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restos"
+          }
+        }
+      }
+    },
+    "Ferry & transport" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferry et transports"
+          }
+        }
+      }
+    },
+    "Activities" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activités"
+          }
+        }
+      }
+    },
+    "Gas bottle" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouteille de gaz"
+          }
+        }
+      }
+    },
+    "Laundry & showers" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laverie et douches"
+          }
+        }
+      }
+    },
+    "Campsites go in the Logbook tab, and fuel or repairs in the Van tab, so nothing is counted twice." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les campings vont dans l’onglet Carnet, le carburant et les réparations dans l’onglet Van : rien n’est compté deux fois."
+          }
+        }
+      }
+    },
+    "New cost" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle dépense"
+          }
+        }
+      }
+    },
+    "Edit cost" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier la dépense"
+          }
+        }
+      }
+    },
+    "Add a cost" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une dépense"
+          }
+        }
+      }
+    },
+    "No everyday costs yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune dépense du quotidien"
+          }
+        }
+      }
+    },
+    "Everyday costs" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépenses du quotidien"
+          }
+        }
+      }
+    },
+    "Everyday" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quotidien"
+          }
+        }
+      }
+    },
+    "See all everyday costs" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir toutes les dépenses du quotidien"
+          }
+        }
+      }
+    },
+    "Costs from your nights and the van show up here. Add groceries, ferries and other everyday costs yourself." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dépenses de tes nuits et du van s’affichent ici. Ajoute toi-même les courses, les ferries et les autres dépenses du quotidien."
+          }
+        }
+      }
+    },
+    "Tiki Tour (%lld nights, %lld costs)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tiki Tour (%1$lld nights, %2$lld costs)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiki Tour (%1$lld nuits, %2$lld dépenses)"
+          }
+        }
+      }
+    },
+    "Self-containment" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-containment"
+          }
+        }
+      }
+    },
+    "Green warrant" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green warrant"
+          }
+        }
+      }
+    },
+    "Use the date on your warrant card: it lasts 4 years at most. You get a reminder 4 weeks before it runs out, or the next morning if it's sooner than that." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprends la date de ta carte : elle est valable 4 ans au maximum. Tu reçois un rappel 4 semaines avant l’expiration, ou le lendemain matin si c’est plus proche."
+          }
+        }
+      }
+    },
+    "The odometer reading printed on the licence. You get a reminder around 500 km before it, estimated from your odometer readings." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le kilométrage imprimé sur la licence. Tu reçois un rappel environ 500 km avant, estimé à partir de tes relevés du compteur."
+          }
+        }
+      }
+    },
+    "e.g. Green warrant inspection" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ex. Inspection green warrant"
+          }
+        }
+      }
+    },
+    "Green warrant until %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green warrant valable jusqu’au %@"
+          }
+        }
+      }
+    },
+    "Log a service, WOF, rego, green warrant or RUC licence and the next due dates show up here." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note un entretien, un WOF, une rego, un green warrant ou une licence RUC et les prochaines échéances s’afficheront ici."
+          }
+        }
+      }
+    },
+    "Green warrant runs out in 4 weeks" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le green warrant expire dans 4 semaines"
+          }
+        }
+      }
+    },
+    "Green warrant runs out soon" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le green warrant expire bientôt"
+          }
+        }
+      }
+    },
+    "Your self-containment warrant expires on %@. Book an inspection to keep freedom camping." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton green warrant (self-containment) expire le %@. Réserve une inspection pour continuer le camping sauvage."
+          }
+        }
+      }
+    },
+    "Road user charges running low" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUC bientôt épuisée"
+          }
+        }
+      }
+    },
+    "At your usual pace, you have about %@ km left. Check the odometer and buy more before they run out." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À ton rythme habituel, il te reste environ %@ km. Vérifie le compteur et rachète des km avant la fin."
+          }
+        }
+      }
+    },
+    "You had %@ km left at your last odometer reading. Buy more before they run out." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il te restait %@ km au dernier relevé du compteur. Rachète des km avant la fin."
+          }
+        }
+      }
+    },
+    "Your last odometer reading is past the end of your licence. Buy more before you drive on." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton dernier relevé du compteur dépasse la fin de ta licence RUC. Rachète des km avant de reprendre la route."
+          }
+        }
+      }
+    },
+    "Van service coming up" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entretien du van bientôt"
+          }
+        }
+      }
+    },
+    "At your usual pace, it's due in about %@ km." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À ton rythme habituel, il est à faire dans environ %@ km."
+          }
+        }
+      }
+    },
+    "It was due in %@ km at your last odometer reading." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au dernier relevé du compteur, il était à faire dans %@ km."
+          }
+        }
+      }
+    },
+    "Your last odometer reading is past the service interval. Time to book one in." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton dernier relevé du compteur dépasse l’intervalle d’entretien. C’est le moment de prendre rendez-vous."
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "No matching nights" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune nuit trouvée"
+          }
+        }
+      }
+    },
+    "Try another word, or change the filter." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essaie un autre mot, ou change le filtre."
+          }
+        }
+      }
+    },
+    "Place, region or notes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lieu, région ou notes"
+          }
+        }
+      }
+    },
+    "4 stars or more" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 étoiles ou plus"
+          }
+        }
+      }
+    },
+    "Show all nights" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher toutes les nuits"
+          }
+        }
+      }
+    },
+    "Filter nights" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer les nuits"
+          }
+        }
+      }
+    },
+    "Directions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinéraire"
+          }
+        }
+      }
+    },
+    "Copy the text" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le texte"
+          }
+        }
+      }
+    },
+    "Copy the coordinates" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier les coordonnées"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copié"
+          }
+        }
+      }
+    },
+    "To paste into PolarSteps, a blog or a message." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À coller dans PolarSteps, un blog ou un message."
+          }
+        }
+      }
+    },
+    "Valid for" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valable"
+          }
+        }
+      }
+    },
+    "1 year" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 an"
+          }
+        }
+      }
+    },
+    "2 years" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 ans"
+          }
+        }
+      }
+    },
+    "Trip summary" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumé du voyage"
+          }
+        }
+      }
+    },
+    "Trip summary picture" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image du résumé du voyage"
+          }
+        }
+      }
+    },
+    "Show what the trip cost" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le coût du voyage"
+          }
+        }
+      }
+    },
+    "Share the picture" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager l’image"
+          }
+        }
+      }
+    },
+    "My tiki tour of New Zealand" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon tiki tour en Nouvelle-Zélande"
+          }
+        }
+      }
+    },
+    "nights" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nuits"
+          }
+        }
+      }
+    },
+    "free nights" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gratuites"
+          }
+        }
+      }
+    },
+    "regions" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "régions"
+          }
+        }
+      }
+    },
+    "spent" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dépensés"
+          }
+        }
+      }
+    },
+    "Share the costs as a spreadsheet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les dépenses en tableau"
+          }
+        }
+      }
+    },
+    "A CSV file for Numbers, Excel or Google Sheets, with one line per night and per cost. It can't be restored: use the export above as a backup." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un fichier CSV pour Numbers, Excel ou Google Sheets, avec une ligne par nuit et par dépense. Il ne peut pas être restauré : pour une sauvegarde, utilise l’export ci-dessus."
+          }
+        }
+      }
+    },
+    "Night" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit"
+          }
+        }
+      }
+    },
+    "For" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "Cost (NZD)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix (NZD)"
+          }
+        }
+      }
+    },
+    "Odometer (km)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compteur (km)"
+          }
+        }
+      }
+    },
+    "This week" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette semaine"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@"
+          }
+        }
+      }
+    },
+    "%@ over budget." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Budget dépassé de %@."
+          }
+        }
+      }
+    },
+    "%@ left, about %@ a day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ left, about %2$@ a day."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reste %1$@, environ %2$@ par jour."
+          }
+        }
+      }
+    },
+    "Changes the weekly budget" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifie le budget hebdomadaire"
+          }
+        }
+      }
+    },
+    "Set a weekly budget" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixer un budget hebdomadaire"
+          }
+        }
+      }
+    },
+    "Weekly budget" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Budget hebdomadaire"
+          }
+        }
+      }
+    },
+    "Remove the budget" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le budget"
+          }
+        }
+      }
+    },
+    "Counts everything you log for the week: nights, the van and everyday costs." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compte tout ce que tu notes pour la semaine : les nuits, le van et les dépenses du quotidien."
           }
         }
       }

@@ -74,7 +74,11 @@ struct VanView: View {
                 #endif
                 await Reminders.refresh(wofExpiry: stats.wofExpiry,
                                         regoExpiry: stats.regoExpiry,
-                                        nextServiceDate: stats.nextServiceDate(months: serviceIntervalMonths))
+                                        selfContainedExpiry: stats.selfContainedExpiry,
+                                        nextServiceDate: stats.nextServiceDate(months: serviceIntervalMonths),
+                                        nextServiceKm: stats.nextServiceKm(interval: serviceIntervalKm),
+                                        rucValidToKm: stats.rucValidToKm,
+                                        readings: stats.odometerReadings)
             }
         }
     }
@@ -83,8 +87,13 @@ struct VanView: View {
         value.formatted(.currency(code: "NZD").precision(.fractionLength(2))) + "/km"
     }
 
+    /// Changes whenever something the reminders depend on does.
     private var reminderKey: String {
-        "\(stats.wofExpiry?.timeIntervalSince1970 ?? 0)|\(stats.regoExpiry?.timeIntervalSince1970 ?? 0)|\(stats.nextServiceDate(months: serviceIntervalMonths)?.timeIntervalSince1970 ?? 0)"
+        let dates = [stats.wofExpiry, stats.regoExpiry, stats.selfContainedExpiry,
+                     stats.nextServiceDate(months: serviceIntervalMonths)].map { $0?.timeIntervalSince1970 ?? 0 }
+        let km = [stats.nextServiceKm(interval: serviceIntervalKm), stats.rucValidToKm].map { $0 ?? 0 }
+        let readings = stats.odometerReadings.map { "\($0.date.timeIntervalSince1970):\($0.km)" }
+        return "\(dates)|\(km)|\(readings)"
     }
 
     private var dashboard: some View {
@@ -127,6 +136,12 @@ struct VanView: View {
                         detail: rego.formatted(.relative(presentation: .named)),
                         urgent: rego.timeIntervalSinceNow < 30 * 86_400)
         }
+        if let warrant = stats.selfContainedExpiry {
+            ReminderRow(symbol: "toilet.fill",
+                        title: String(localized: "Green warrant until \(warrant.formatted(date: .abbreviated, time: .omitted))"),
+                        detail: warrant.formatted(.relative(presentation: .named)),
+                        urgent: warrant.timeIntervalSinceNow < 30 * 86_400)
+        }
         if let ruc = stats.rucValidToKm {
             let left = odo.map { ruc - $0 }
             ReminderRow(symbol: "road.lanes",
@@ -134,8 +149,9 @@ struct VanView: View {
                         detail: left.map { $0 >= 0 ? String(localized: "\($0.formatted()) km left") : String(localized: "Expired \((-$0).formatted()) km ago") },
                         urgent: (left ?? .max) < 500)
         }
-        if stats.lastService == nil && stats.wofExpiry == nil && stats.regoExpiry == nil && stats.rucValidToKm == nil {
-            Text("Log a service, WOF, rego or RUC licence and the next due dates show up here.")
+        if stats.lastService == nil && stats.wofExpiry == nil && stats.regoExpiry == nil
+            && stats.selfContainedExpiry == nil && stats.rucValidToKm == nil {
+            Text("Log a service, WOF, rego, green warrant or RUC licence and the next due dates show up here.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
     }
