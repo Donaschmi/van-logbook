@@ -4,7 +4,7 @@ import MapKit
 struct StayDetailView: View {
     let stay: Stay
     @State private var editing = false
-    @State private var copied: String?
+    @State private var copied = false
 
     var body: some View {
         List {
@@ -29,12 +29,27 @@ struct StayDetailView: View {
                     .id("\(stay.latitude),\(stay.longitude)")
                     .frame(height: 180)
                     .listRowInsets(EdgeInsets())
-                    if let directions {
-                        Link(destination: directions) {
-                            Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
-                        }
+                    Menu {
+                        if let appleMaps { Link("Apple Maps", destination: appleMaps) }
+                        if let googleMaps { Link("Google Maps", destination: googleMaps) }
+                    } label: {
+                        Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
                     }
                 }
+            }
+
+            Section {
+                ShareLink(item: shareText) {
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+                Button {
+                    UIPasteboard.general.string = shareText
+                    copied = true
+                } label: {
+                    Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
+                }
+            } footer: {
+                Text("The place, date, notes and position, for a friend, PolarSteps or a blog.")
             }
 
             Section {
@@ -65,43 +80,34 @@ struct StayDetailView: View {
             if !stay.notes.isEmpty {
                 Section("Notes") { Text(stay.notes) }
             }
-
-            Section {
-                copyButton("Copy the text", systemImage: "doc.on.doc", value: journalText)
-                if stay.hasLocation {
-                    copyButton("Copy the coordinates", systemImage: "mappin.and.ellipse", value: coordinatesText)
-                }
-            } footer: {
-                Text("To paste into PolarSteps, a blog or a message.")
-            }
         }
         .navigationTitle(stay.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             Button("Edit") { editing = true }
         }
+        .onChange(of: shareText) { _, _ in copied = false }
         .sheet(isPresented: $editing) { StayEditorView(stay: stay) }
     }
 
-    private var coordinatesText: String { String(format: "%.5f, %.5f", stay.latitude, stay.longitude) }
-
-    /// Opens Apple Maps with the spot as the destination.
-    private var directions: URL? {
+    // Both open with the spot as the destination. Without the Google Maps app, its
+    // address opens in the browser.
+    private var appleMaps: URL? {
         URL(string: String(format: "https://maps.apple.com/?daddr=%.5f,%.5f&dirflg=d", stay.latitude, stay.longitude))
     }
 
-    private var journalText: String {
-        let place = [stay.displayName, stay.region].filter { !$0.isEmpty }.joined(separator: ", ")
-        return [place, stay.date.formatted(date: .long, time: .omitted), stay.notes]
-            .filter { !$0.isEmpty }.joined(separator: "\n")
+    private var googleMaps: URL? {
+        URL(string: String(format: "https://www.google.com/maps/dir/?api=1&destination=%.5f,%.5f&travelmode=driving", stay.latitude, stay.longitude))
     }
 
-    private func copyButton(_ title: LocalizedStringKey, systemImage: String, value: String) -> some View {
-        Button {
-            UIPasteboard.general.string = value
-            copied = value
-        } label: {
-            Label(copied == value ? "Copied" : title, systemImage: copied == value ? "checkmark" : systemImage)
+    /// Ends with a Google Maps link, as it also opens on a friend's Android phone.
+    private var shareText: String {
+        let place = [stay.displayName, stay.region].filter { !$0.isEmpty }.joined(separator: ", ")
+        var lines = [place, stay.date.formatted(date: .long, time: .omitted), stay.notes]
+        if stay.hasLocation {
+            let position = String(format: "%.5f,%.5f", stay.latitude, stay.longitude)
+            lines += [position, "https://www.google.com/maps/search/?api=1&query=\(position)"]
         }
+        return lines.filter { !$0.isEmpty }.joined(separator: "\n")
     }
 }
