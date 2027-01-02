@@ -153,6 +153,16 @@
         }
       }
     },
+    "A logbook for your van life in New Zealand. It works without signal, and there's no account to create." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un carnet de bord pour ta vie en van en Nouvelle-Zélande. Il marche sans réseau, et il n’y a aucun compte à créer."
+          }
+        }
+      }
+    },
     "A notification to log tonight's spot. Nights you've already logged are skipped." : {
       "localizations" : {
         "fr" : {
@@ -739,6 +749,16 @@
         }
       }
     },
+    "Get started" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est parti"
+          }
+        }
+      }
+    },
     "Getting a GPS fix… this can take a minute with no signal." : {
       "localizations" : {
         "fr" : {
@@ -809,6 +829,16 @@
         }
       }
     },
+    "In the Van tab, photograph a fuel receipt and the app reads the numbers. Log services, WOF, rego and RUC there too, and see what's due next." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’onglet Van, photographie un reçu de carburant et l’app lit les chiffres. Notes-y aussi les entretiens, le WOF, la rego et les RUC, et vois les prochaines échéances."
+          }
+        }
+      }
+    },
     "Include photos" : {
       "localizations" : {
         "fr" : {
@@ -835,6 +865,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le dernier entretien date un peu. Vérifie l’huile et prends rendez-vous."
+          }
+        }
+      }
+    },
+    "It's stored on this iPhone, and deleting the app erases it. Pick a backup folder once, ideally in iCloud Drive, and the app saves a copy there after every change." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il est enregistré sur cet iPhone, et supprimer l’app l’efface. Choisis une fois un dossier de sauvegarde, idéalement dans iCloud Drive, et l’app y enregistre une copie après chaque modification."
+          }
+        }
+      }
+    },
+    "Keep your logbook safe" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde ton carnet à l’abri"
           }
         }
       }
@@ -969,6 +1019,16 @@
         }
       }
     },
+    "Log where you sleep" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note où tu dors"
+          }
+        }
+      }
+    },
     "Log where you're sleeping tonight. GPS works without signal." : {
       "localizations" : {
         "fr" : {
@@ -1001,6 +1061,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistre %1$lld nuits à ce spot, du %2$@ au %3$@."
+          }
+        }
+      }
+    },
+    "Look after the van" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prends soin du van"
           }
         }
       }
@@ -1041,6 +1111,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouveau séjour"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
           }
         }
       }
@@ -1241,6 +1321,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En retard de %@ km"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld sur %2$lld"
           }
         }
       }
@@ -1521,6 +1617,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rego valable jusqu’au %@"
+          }
+        }
+      }
+    },
+    "Set up backup" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer la sauvegarde"
+          }
+        }
+      }
+    },
+    "Show the tutorial" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir le tutoriel"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        }
+      }
+    },
+    "Tap + in the Logbook tab each evening. GPS finds the spot, and you can add the price, the facilities and a photo. Your nights draw your route on the Map tab." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque soir, touche + dans l’onglet Carnet. Le GPS trouve le spot, et tu peux ajouter le prix, les équipements et une photo. Tes nuits tracent ton itinéraire dans l’onglet Carte."
           }
         }
       }
@@ -2107,6 +2243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eau"
+          }
+        }
+      }
+    },
+    "Welcome to Tiki Tour" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans Tiki Tour"
           }
         }
       }

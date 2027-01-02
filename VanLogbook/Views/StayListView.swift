@@ -8,6 +8,9 @@ struct StayListView: View {
     @State private var showingExport = false
     @State private var showingReminder = false
     @State private var showingAbout = false
+    @State private var showingTutorial = false
+    /// Two screens can't be shown at once, so Backup opens when the tutorial has closed.
+    @State private var backupAfterTutorial = false
 
     var body: some View {
         NavigationStack {
@@ -50,6 +53,9 @@ struct StayListView: View {
                         Button { showingReminder = true } label: {
                             Label("Evening reminder", systemImage: "bell")
                         }
+                        Button { showingTutorial = true } label: {
+                            Label("Show the tutorial", systemImage: "questionmark.circle")
+                        }
                         Button { showingAbout = true } label: {
                             Label("About & privacy", systemImage: "info.circle")
                         }
@@ -62,7 +68,25 @@ struct StayListView: View {
             .sheet(isPresented: $showingExport) { ExportView(stays: stays) }
             .sheet(isPresented: $showingReminder) { EveningReminderView() }
             .sheet(isPresented: $showingAbout) { AboutView() }
+            .fullScreenCover(isPresented: $showingTutorial, onDismiss: openBackupIfAsked) {
+                TutorialView { backupAfterTutorial = true }
+            }
+            .onAppear(perform: showTutorialOnFirstLaunch)
         }
+    }
+
+    private func showTutorialOnFirstLaunch() {
+        guard Tutorial.shouldShow(in: context) else { return }
+        // No slide-up: on first launch the tutorial is simply the first screen.
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { showingTutorial = true }
+    }
+
+    private func openBackupIfAsked() {
+        guard backupAfterTutorial else { return }
+        backupAfterTutorial = false
+        showingExport = true
     }
 
     private func delete(at offsets: IndexSet) {
