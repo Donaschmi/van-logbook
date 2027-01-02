@@ -4,6 +4,7 @@ import MapKit
 struct StayDetailView: View {
     let stay: Stay
     @State private var editing = false
+    @State private var copied: String?
 
     var body: some View {
         List {
@@ -28,6 +29,11 @@ struct StayDetailView: View {
                     .id("\(stay.latitude),\(stay.longitude)")
                     .frame(height: 180)
                     .listRowInsets(EdgeInsets())
+                    if let directions {
+                        Link(destination: directions) {
+                            Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
+                        }
+                    }
                 }
             }
 
@@ -59,6 +65,15 @@ struct StayDetailView: View {
             if !stay.notes.isEmpty {
                 Section("Notes") { Text(stay.notes) }
             }
+
+            Section {
+                copyButton("Copy the text", systemImage: "doc.on.doc", value: journalText)
+                if stay.hasLocation {
+                    copyButton("Copy the coordinates", systemImage: "mappin.and.ellipse", value: coordinatesText)
+                }
+            } footer: {
+                Text("To paste into PolarSteps, a blog or a message.")
+            }
         }
         .navigationTitle(stay.displayName)
         .navigationBarTitleDisplayMode(.inline)
@@ -66,5 +81,27 @@ struct StayDetailView: View {
             Button("Edit") { editing = true }
         }
         .sheet(isPresented: $editing) { StayEditorView(stay: stay) }
+    }
+
+    private var coordinatesText: String { String(format: "%.5f, %.5f", stay.latitude, stay.longitude) }
+
+    /// Opens Apple Maps with the spot as the destination.
+    private var directions: URL? {
+        URL(string: String(format: "https://maps.apple.com/?daddr=%.5f,%.5f&dirflg=d", stay.latitude, stay.longitude))
+    }
+
+    private var journalText: String {
+        let place = [stay.displayName, stay.region].filter { !$0.isEmpty }.joined(separator: ", ")
+        return [place, stay.date.formatted(date: .long, time: .omitted), stay.notes]
+            .filter { !$0.isEmpty }.joined(separator: "\n")
+    }
+
+    private func copyButton(_ title: LocalizedStringKey, systemImage: String, value: String) -> some View {
+        Button {
+            UIPasteboard.general.string = value
+            copied = value
+        } label: {
+            Label(copied == value ? "Copied" : title, systemImage: copied == value ? "checkmark" : systemImage)
+        }
     }
 }

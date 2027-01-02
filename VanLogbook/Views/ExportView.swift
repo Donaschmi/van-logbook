@@ -44,6 +44,17 @@ struct ExportView: View {
                     }
                 }
 
+                if !stays.isEmpty || !vanEntries.isEmpty || !expenses.isEmpty {
+                    Section {
+                        ShareLink(item: CostsTable(stays: stays, vanEntries: vanEntries, expenses: expenses),
+                                  preview: SharePreview("tiki-tour-costs.csv")) {
+                            Label("Share the costs as a spreadsheet", systemImage: "tablecells")
+                        }
+                    } footer: {
+                        Text("A CSV file for Numbers, Excel or Google Sheets, with one line per night and per cost. It can't be restored: use the export above as a backup.")
+                    }
+                }
+
                 Section {
                     Button {
                         pickingFolder = false

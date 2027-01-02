@@ -4,10 +4,10 @@ import SwiftData
 import UIKit
 
 /// App Store screenshots with a made-up trip. Launch a debug build with
-/// `-screenshot logbook` (or map, van, spend, night, fuel, cost, warrant): the app then uses an
+/// `-screenshot logbook` (or map, van, spend, night, fuel, cost, warrant, detail, summary, budget, wof): the app then uses an
 /// in-memory logbook, so nothing real is read or changed. Not in release builds.
 enum Screenshots {
-    enum Screen: String { case logbook, map, van, spend, night, fuel, cost, warrant }
+    enum Screen: String { case logbook, map, van, spend, night, fuel, cost, warrant, detail, summary, budget, wof }
 
     static let screen = UserDefaults.standard.string(forKey: "screenshot").flatMap(Screen.init(rawValue:))
     static var isActive: Bool { screen != nil }
@@ -15,8 +15,8 @@ enum Screenshots {
     static var startTab: ContentView.Tab {
         switch screen {
         case .map: .map
-        case .van, .fuel, .warrant: .van
-        case .spend, .cost: .spend
+        case .van, .fuel, .warrant, .wof: .van
+        case .spend, .cost, .budget: .spend
         default: .logbook
         }
     }
@@ -127,13 +127,22 @@ struct ScreenshotSheet: ViewModifier {
     @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     @State private var entry: VanEntry?
     @State private var expense: Expense?
+    @State private var detail: Stay?
+    @State private var showingSummary = false
 
     func body(content: Content) -> some View {
         content
             .sheet(item: $stay) { StayEditorView(stay: $0) }
             .sheet(item: $entry) { VanEntryEditorView(entry: $0, kind: $0.kind) }
             .sheet(item: $expense) { ExpenseEditorView(expense: $0) }
+            .sheet(item: $detail) { stay in NavigationStack { StayDetailView(stay: stay) } }
+            .sheet(isPresented: $showingSummary) { TripSummaryView() }
             .onAppear {
+                if Screenshots.screen == .detail { detail = stays.first }
+                if Screenshots.screen == .summary { showingSummary = true }
+                if Screenshots.screen == .wof { entry = vanEntries.first { $0.kind == .wof } }
+                // Kept in the simulator's settings, so take the other Spend picture first.
+                if Screenshots.screen == .budget { UserDefaults.standard.set(400.0, forKey: "weeklyBudget") }
                 if Screenshots.screen == .night { stay = stays.first }
                 if Screenshots.screen == .fuel { entry = vanEntries.first }
                 if Screenshots.screen == .warrant { entry = vanEntries.first { $0.kind == .selfContainment } }

@@ -13,6 +13,65 @@ struct StayListView: View {
     /// Two screens can't be shown at once, so Backup opens when the tutorial has closed.
     @State private var backupAfterTutorial = false
 
+    @State private var search = ""
+    @State private var types: Set<CampType> = []
+    @State private var onlyFree = false
+    @State private var onlyBest = false
+
+    private struct Month: Identifiable {
+        let start: Date
+        let stays: [Stay]
+        var id: Date { start }
+    }
+
+    private var hasFilter: Bool { !types.isEmpty || onlyFree || onlyBest }
+    private var searchText: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var filtering: Bool { hasFilter || !searchText.isEmpty }
+    private var tonightLogged: Bool { stays.contains { Calendar.current.isDateInToday($0.date) } }
+
+    private var visible: [Stay] {
+        stays.filter { stay in
+            (types.isEmpty || types.contains(stay.campType))
+                && (!onlyFree || stay.cost == 0)
+                && (!onlyBest || stay.rating >= 4)
+                && (searchText.isEmpty || [stay.placeName, stay.region, stay.notes].contains { $0.localizedStandardContains(searchText) })
+        }
+    }
+
+    private var months: [Month] {
+        Dictionary(grouping: visible) { Calendar.current.dateInterval(of: .month, for: $0.date)?.start ?? $0.day }
+            .map { Month(start: $0.key, stays: $0.value) }
+            .sorted { $0.start > $1.start }
+    }
+
+    private var filterMenu: some View {
+        Menu {
+            Section("Type") {
+                ForEach(CampType.allCases) { type in
+                    Toggle(isOn: Binding(get: { types.contains(type) },
+                                         set: { if $0 { types.insert(type) } else { types.remove(type) } })) {
+                        Label(type.label, systemImage: type.symbol)
+                    }
+                }
+            }
+            Section {
+                Toggle(isOn: $onlyFree) { Label("Free nights", systemImage: "gift") }
+                Toggle(isOn: $onlyBest) { Label("4 stars or more", systemImage: "star") }
+            }
+            if hasFilter {
+                Button("Show all nights") {
+                    types = []
+                    onlyFree = false
+                    onlyBest = false
+                }
+            }
+        } label: {
+            Label("Filter nights", systemImage: hasFilter ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+        }
+        // Keep the menu open while ticking several boxes.
+        .menuActionDismissBehavior(.disabled)
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -28,22 +87,47 @@ struct StayListView: View {
                     }
                 } else {
                     List {
-                        ForEach(stays) { stay in
-                            NavigationLink {
-                                StayDetailView(stay: stay)
-                            } label: {
-                                StayRow(stay: stay)
+                        if !filtering && !tonightLogged {
+                            Button { showingNew = true } label: {
+                                Label("Log tonight", systemImage: "moon.stars.fill").font(.headline)
                             }
-                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                // Not the destructive role: it would take the row away before the answer.
-                                Button("Delete") { deleting = stay }.tint(.red)
+                        }
+                        ForEach(months) { month in
+                            Section {
+                                ForEach(month.stays) { stay in
+                                    NavigationLink {
+                                        StayDetailView(stay: stay)
+                                    } label: {
+                                        StayRow(stay: stay)
+                                    }
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                        // Not the destructive role: it would take the row away before the answer.
+                                        Button("Delete") { deleting = stay }.tint(.red)
+                                    }
+                                }
+                            } header: {
+                                HStack {
+                                    Text(month.start.formatted(.dateTime.month(.wide).year()))
+                                    Spacer()
+                                    Text("\(Counted.nights(month.stays.count)) · \(Money.nzd(month.stays.reduce(0) { $0 + $1.cost }))")
+                                }
                             }
                         }
                     }
+                    .overlay {
+                        if filtering && visible.isEmpty {
+                            ContentUnavailableView("No matching nights", systemImage: "magnifyingglass",
+                                                   description: Text("Try another word, or change the filter."))
+                        }
+                    }
+                    .searchable(text: $search, prompt: "Place, region or notes")
                 }
             }
             .navigationTitle("Logbook")
             .toolbar {
+                if !stays.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) { filterMenu }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showingNew = true } label: {
                         Label("Log a night", systemImage: "plus")

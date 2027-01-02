@@ -119,6 +119,14 @@ struct VanEntryEditorView: View {
                         Toggle("Has an expiry date", isOn: $hasWofExpiry)
                         if hasWofExpiry {
                             DatePicker("Valid until", selection: $wofExpiry, displayedComponents: .date)
+                            LabeledContent("Valid for") {
+                                HStack {
+                                    Button("1 year") { setWofExpiry(years: 1) }
+                                    Button("2 years") { setWofExpiry(years: 2) }
+                                }
+                                // Without a style of their own, a tap on the row presses both.
+                                .buttonStyle(.bordered)
+                            }
                         }
                     } header: {
                         Text("Warrant of fitness")
@@ -350,6 +358,10 @@ struct VanEntryEditorView: View {
         if placeName.isEmpty, let name = await RegionResolver.resolve(location).placeName {
             placeName = name
         }
+    }
+
+    private func setWofExpiry(years: Int) {
+        wofExpiry = Calendar.current.date(byAdding: .year, value: years, to: date) ?? wofExpiry
     }
 
     private func fillCost() {

@@ -64,6 +64,14 @@ struct New {
         check("restored cost", ferry?.cost == 248 && ferry?.title == "Ferry" && ferry?.notes == "Windy")
         check("restored green warrant", try empty.fetch(FetchDescriptor<VanEntry>()).contains { $0.kind == .selfContainment && $0.selfContainedExpiry == warrant })
 
+        // The spreadsheet copy.
+        let costs = [Expense(date: warrant, category: .other, cost: 4.5, title: "Say \"hi\", mate", notes: "- cold")]
+        func table(_ locale: String) -> String {
+            String(decoding: CostsTable(stays: [], vanEntries: [], expenses: costs, locale: Locale(identifier: locale)).data, as: UTF8.self)
+        }
+        check("spreadsheet", table("en_NZ").contains("Other,\"Say \"\"hi\"\", mate\",,4.50,,,, - cold\r\n"))
+        check("French spreadsheet", table("fr_FR").contains("Other;\"Say \"\"hi\"\", mate\";;4,50;;;; - cold\r\n"))
+
         // A backup made by version 1.0.
         let fromOld = try memoryContext()
         _ = try LogbookImport.restore(from: folder.appendingPathComponent("backup.json"), into: fromOld)

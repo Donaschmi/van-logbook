@@ -7,6 +7,9 @@ struct SpendView: View {
     @Query(sort: \VanEntry.date) private var vanEntries: [VanEntry]
     @Query(sort: \Expense.date) private var expenses: [Expense]
     @State private var showingNew = false
+    @State private var editingBudget = false
+    /// 0 means no budget.
+    @AppStorage("weeklyBudget") private var weeklyBudget = 0.0
     @State private var range: SpendRange = .all
 
     private static let nightsSeries = String(localized: "Nights")
@@ -92,6 +95,15 @@ struct SpendView: View {
             .sorted { $0.total == $1.total ? $0.name < $1.name : $0.total > $1.total }
     }
 
+    private var spentThisWeek: Double {
+        guard let week = Calendar.current.dateInterval(of: .weekOfYear, for: .now) else { return 0 }
+        // Up to but not including `end`, which is the first moment of next week.
+        func inWeek(_ date: Date) -> Bool { date >= week.start && date < week.end }
+        return stays.filter { inWeek($0.date) }.reduce(0) { $0 + $1.cost }
+            + vanEntries.filter { inWeek($0.date) }.reduce(0) { $0 + $1.cost }
+            + expenses.filter { inWeek($0.date) }.reduce(0) { $0 + $1.cost }
+    }
+
     private var everydayGroups: [GroupTotal] {
         Dictionary(grouping: filteredExpenses) { $0.category.label }
             .map { GroupTotal(name: $0.key, total: $0.value.reduce(0) { $0 + $1.cost }, nights: $0.value.count, countsEntries: true) }
@@ -119,6 +131,10 @@ struct SpendView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
+                            if weeklyBudget > 0 {
+                                WeeklyBudgetCard(budget: weeklyBudget, spent: spentThisWeek) { editingBudget = true }
+                            }
+
                             Picker("Range", selection: $range) {
                                 ForEach(SpendRange.allCases) { Text($0.label).tag($0) }
                             }
@@ -149,6 +165,13 @@ struct SpendView: View {
                                 }
                                 .buttonStyle(.bordered)
                             }
+                            if weeklyBudget <= 0 {
+                                Button { editingBudget = true } label: {
+                                    Label("Set a weekly budget", systemImage: "gauge.with.dots.needle.33percent")
+                                        .frame(maxWidth: .infinity, minHeight: 32)
+                                }
+                                .buttonStyle(.bordered)
+                            }
                         }
                         .padding()
                     }
@@ -161,6 +184,7 @@ struct SpendView: View {
                     Button { showingNew = true } label: { Label("Add a cost", systemImage: "plus") }
                 }
             }
+            .sheet(isPresented: $editingBudget) { WeeklyBudgetEditor() }
             .sheet(isPresented: $showingNew) { ExpenseEditorView(expense: nil) }
         }
     }

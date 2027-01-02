@@ -157,7 +157,7 @@ struct TutorialView: View {
 }
 
 /// The app icon's colours. The tutorial looks the same in light and dark mode.
-private enum TutorialColor {
+enum TutorialColor {
     static let skyTop = Color(red: 1, green: 0.659, blue: 0.345)
     static let skyBottom = Color(red: 0.933, green: 0.455, blue: 0.271)
     static let sun = Color(red: 1, green: 0.922, blue: 0.706)

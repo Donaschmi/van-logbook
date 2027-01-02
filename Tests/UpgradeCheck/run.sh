@@ -14,6 +14,7 @@ done
 xcrun swiftc -parse-as-library -module-name VanLogbook "$work"/old/*.swift Tests/UpgradeCheck/old.swift -o "$work/old-app"
 xcrun swiftc -parse-as-library -module-name VanLogbook VanLogbook/Models/Stay.swift VanLogbook/Models/VanEntry.swift \
   VanLogbook/Models/Expense.swift VanLogbook/Services/KmAlert.swift VanLogbook/Services/LogbookExport.swift \
+  VanLogbook/Services/CostsTable.swift \
   Tests/UpgradeCheck/new.swift -o "$work/new-app"
 "$work/old-app" "$work"
 "$work/new-app" "$work"

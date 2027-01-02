@@ -8,6 +8,7 @@ struct StaysMapView: View {
     @State private var position: MapCameraPosition = .automatic
     @State private var selected: Stay?
     @State private var selectedVanEntry: VanEntry?
+    @State private var showingSummary = false
     @AppStorage("showRoute") private var showRoute = true
     /// Pin kinds the user switched off, e.g. "stay.doc,van.fuel".
     @AppStorage("hiddenPinKinds") private var hiddenRaw = ""
@@ -66,6 +67,11 @@ struct StaysMapView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Text(Counted.nights(visibleStays.count)).font(.subheadline).foregroundStyle(.secondary).fixedSize()
                 }
+                if !located.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { showingSummary = true } label: { Label("Trip summary", systemImage: "square.and.arrow.up") }
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         Section("Nights") {
@@ -97,6 +103,7 @@ struct StaysMapView: View {
                     .menuActionDismissBehavior(.disabled)
                 }
             }
+            .sheet(isPresented: $showingSummary) { TripSummaryView() }
             .sheet(item: $selectedVanEntry) { entry in
                 VanEntryEditorView(entry: entry, kind: entry.kind)
             }
