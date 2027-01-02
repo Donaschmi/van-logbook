@@ -73,8 +73,22 @@ struct SpendView: View {
     private var everydayTotal: Double { filteredExpenses.reduce(0) { $0 + $1.cost } }
     private var grandTotal: Double { total + vanTotal + everydayTotal }
     private var averagePerDay: Double {
-        let days = Set(filtered.map(\.day)).union(filteredVan.map(\.day)).union(filteredExpenses.map(\.day)).count
-        return days == 0 ? 0 : grandTotal / Double(days)
+        // Every day counts, also those with nothing logged: from the first entry (or the
+        // start of the range) to the last one, and for a range at least to today.
+        let calendar = Calendar.current
+        let days = filtered.map(\.day) + filteredVan.map(\.day) + filteredExpenses.map(\.day)
+        guard let firstDay = days.min(), let lastDay = days.max() else { return 0 }
+        var start = firstDay
+        var end = lastDay
+        if range.days != nil {
+            // Logging before the range means the quiet days at its start were part of the trip.
+            let loggedBefore = stays.contains { $0.date < cutoff } || vanEntries.contains { $0.date < cutoff }
+                || expenses.contains { $0.date < cutoff }
+            if loggedBefore { start = cutoff }
+            end = max(lastDay, calendar.startOfDay(for: .now))
+        }
+        let count = (calendar.dateComponents([.day], from: start, to: end).day ?? 0) + 1
+        return grandTotal / Double(max(1, count))
     }
     private var averagePerNight: Double { filtered.isEmpty ? 0 : total / Double(filtered.count) }
     private var freeNights: Int { filtered.filter { $0.cost == 0 }.count }
