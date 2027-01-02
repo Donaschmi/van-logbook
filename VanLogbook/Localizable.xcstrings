@@ -2905,42 +2905,12 @@
         }
       }
     },
-    "Copy the text" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copier le texte"
-          }
-        }
-      }
-    },
-    "Copy the coordinates" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copier les coordonnées"
-          }
-        }
-      }
-    },
     "Copied" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copié"
-          }
-        }
-      }
-    },
-    "To paste into PolarSteps, a blog or a message." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À coller dans PolarSteps, un blog ou un message."
           }
         }
       }
@@ -3253,6 +3223,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Google Maps"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier"
+          }
+        }
+      }
+    },
+    "The place, date, notes and position, for a friend, PolarSteps or a blog." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lieu, la date, les notes et la position, pour un ami, PolarSteps ou un blog."
           }
         }
       }
