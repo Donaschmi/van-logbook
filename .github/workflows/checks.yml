@@ -1,0 +1,23 @@
+# Small checks that run without the app, on every pull request.
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # The upgrade check compiles the released version too.
+      - name: Receipt reader
+        run: swiftc VanLogbook/Services/FuelTextParser.swift Tests/FuelParserCheck/main.swift -o /tmp/fuelcheck && /tmp/fuelcheck
+      - name: Kilometre warnings
+        if: always()
+        run: swiftc VanLogbook/Services/KmAlert.swift Tests/KmAlertCheck/main.swift -o /tmp/kmcheck && /tmp/kmcheck
+      - name: Old logbooks and backups
+        if: always()
+        run: sh Tests/UpgradeCheck/run.sh

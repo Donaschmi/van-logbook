@@ -10,7 +10,8 @@ enum Tutorial {
         guard !UserDefaults.standard.bool(forKey: seenKey) else { return false }
         let nights = try? context.fetchCount(FetchDescriptor<Stay>())
         let vanEntries = try? context.fetchCount(FetchDescriptor<VanEntry>())
-        return nights == 0 && vanEntries == 0
+        let expenses = try? context.fetchCount(FetchDescriptor<Expense>())
+        return nights == 0 && vanEntries == 0 && expenses == 0
     }
 
     static func markSeen() { UserDefaults.standard.set(true, forKey: seenKey) }

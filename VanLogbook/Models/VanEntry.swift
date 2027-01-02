@@ -29,6 +29,8 @@ final class VanEntry {
     var wofExpiry: Date?
     /// For insurance & rego: when the rego runs out.
     var regoExpiry: Date?
+    /// For self-containment: when the green warrant runs out.
+    var selfContainedExpiry: Date?
     /// For RUC: the odometer reading the licence is valid to.
     var rucValidToKm: Int?
     /// Receipt or pump photo.
@@ -51,6 +53,7 @@ final class VanEntry {
         longitude: Double = 0,
         wofExpiry: Date? = nil,
         regoExpiry: Date? = nil,
+        selfContainedExpiry: Date? = nil,
         rucValidToKm: Int? = nil,
         photoData: Data? = nil
     ) {
@@ -69,6 +72,7 @@ final class VanEntry {
         self.longitude = longitude
         self.wofExpiry = wofExpiry
         self.regoExpiry = regoExpiry
+        self.selfContainedExpiry = selfContainedExpiry
         self.rucValidToKm = rucValidToKm
         self.photoData = photoData
         self.createdAt = .now
@@ -91,7 +95,7 @@ final class VanEntry {
 }
 
 enum VanEntryKind: String, CaseIterable, Identifiable, Codable {
-    case fuel, service, repair, wof, ruc, insurance, other
+    case fuel, service, repair, wof, ruc, insurance, selfContainment, other
 
     var id: String { rawValue }
 
@@ -103,6 +107,7 @@ enum VanEntryKind: String, CaseIterable, Identifiable, Codable {
         case .wof: String(localized: "WOF")
         case .ruc: String(localized: "Road user charges")
         case .insurance: String(localized: "Insurance & rego")
+        case .selfContainment: String(localized: "Self-containment")
         case .other: String(localized: "Other")
         }
     }
@@ -115,6 +120,7 @@ enum VanEntryKind: String, CaseIterable, Identifiable, Codable {
         case .wof: "checkmark.seal.fill"
         case .ruc: "road.lanes"
         case .insurance: "doc.text.fill"
+        case .selfContainment: "toilet.fill"
         case .other: "ellipsis.circle.fill"
         }
     }
@@ -127,6 +133,7 @@ enum VanEntryKind: String, CaseIterable, Identifiable, Codable {
         case .wof: .green
         case .ruc: .purple
         case .insurance: .teal
+        case .selfContainment: .mint
         case .other: .gray
         }
     }
@@ -200,5 +207,11 @@ struct VanStats {
 
     var wofExpiry: Date? { entries.last { $0.kind == .wof && $0.wofExpiry != nil }?.wofExpiry }
     var regoExpiry: Date? { entries.last { $0.kind == .insurance && $0.regoExpiry != nil }?.regoExpiry }
+    var selfContainedExpiry: Date? {
+        entries.last { $0.kind == .selfContainment && $0.selfContainedExpiry != nil }?.selfContainedExpiry
+    }
+    var odometerReadings: [KmAlert.Reading] {
+        entries.compactMap { entry in entry.odometer.map { KmAlert.Reading(date: entry.date, km: $0) } }
+    }
     var rucValidToKm: Int? { entries.last { $0.kind == .ruc && $0.rucValidToKm != nil }?.rucValidToKm }
 }

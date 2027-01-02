@@ -10,7 +10,7 @@ struct VanLogbookApp: App {
             #if DEBUG
             if Screenshots.isActive { return try Screenshots.makeContainer() }
             #endif
-            return try ModelContainer(for: Stay.self, VanEntry.self)
+            return try ModelContainer(for: Stay.self, VanEntry.self, Expense.self)
         } catch {
             fatalError("Couldn't open the logbook store: \(error)")
         }
