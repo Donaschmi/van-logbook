@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@, %@. You can't undo this." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@. You can't undo this."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. C’est définitif."
+          }
+        }
+      }
+    },
     "%@ in total." : {
       "localizations" : {
         "fr" : {
@@ -465,6 +481,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jour"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete this entry?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cette dépense ?"
+          }
+        }
+      }
+    },
+    "Delete this night?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cette nuit ?"
           }
         }
       }

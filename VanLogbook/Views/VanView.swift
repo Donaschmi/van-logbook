@@ -10,6 +10,7 @@ struct VanView: View {
     @State private var newKind: VanEntryKind?
     @State private var editing: VanEntry?
     @State private var showSettings = false
+    @State private var deleting: VanEntry?
 
     private var stats: VanStats { VanStats(entries) }
 
@@ -33,8 +34,11 @@ struct VanView: View {
                         ForEach(entries) { entry in
                             Button { editing = entry } label: { VanEntryRow(entry: entry) }
                                 .foregroundStyle(.primary)
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    // Not the destructive role: it would take the row away before the answer.
+                                    Button("Delete") { deleting = entry }.tint(.red)
+                                }
                         }
-                        .onDelete(perform: delete)
                     }
                 }
             }
@@ -54,6 +58,12 @@ struct VanView: View {
                         Label("Add", systemImage: "plus")
                     }
                 }
+            }
+            .alert("Delete this entry?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { item in
+                Button("Delete", role: .destructive) { delete(item) }
+                Button("Cancel", role: .cancel) {}
+            } message: { item in
+                Text("\(item.displayTitle), \(item.date.formatted(.dateTime.day().month())). You can't undo this.")
             }
             .sheet(item: $newKind) { kind in VanEntryEditorView(entry: nil, kind: kind) }
             .sheet(item: $editing) { entry in VanEntryEditorView(entry: entry, kind: entry.kind) }
@@ -149,8 +159,8 @@ struct VanView: View {
         .presentationDetents([.medium])
     }
 
-    private func delete(at offsets: IndexSet) {
-        for index in offsets { context.delete(entries[index]) }
+    private func delete(_ entry: VanEntry) {
+        context.delete(entry)
         try? context.save()
     }
 }

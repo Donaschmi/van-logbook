@@ -9,6 +9,9 @@ struct SpendView: View {
 
     private static let nightsSeries = String(localized: "Nights")
     private static let vanSeries = String(localized: "Van")
+    // Not the accent colour for nights: it's an orange too.
+    private static let nightsColor = Color.indigo
+    private static let vanColor = Color.orange
 
     enum SpendRange: String, CaseIterable, Identifiable {
         case week = "7 days", month = "30 days", all = "All"
@@ -105,11 +108,11 @@ struct SpendView: View {
                             } else {
                                 dailyCard
                                 if !filtered.isEmpty {
-                                    groupCard(title: "Nights by region", groups: totals { $0.regionOrUnknown })
-                                    groupCard(title: "Nights by type of spot", groups: totals { $0.campType.label })
+                                    groupCard(title: "Nights by region", color: Self.nightsColor, groups: totals { $0.regionOrUnknown })
+                                    groupCard(title: "Nights by type of spot", color: Self.nightsColor, groups: totals { $0.campType.label })
                                 }
                                 if !filteredVan.isEmpty {
-                                    groupCard(title: "Van costs", groups: vanGroups)
+                                    groupCard(title: "Van costs", color: Self.vanColor, groups: vanGroups)
                                 }
                             }
                         }
@@ -135,6 +138,10 @@ struct SpendView: View {
 
     private var dailyCard: some View {
         Card(title: "Per day") {
+            if averagePerDay > 0 {
+                Text("avg \(averagePerDay.formatted(.currency(code: "NZD"))) / day")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             Chart {
                 ForEach(dayTotals) { day in
                     BarMark(
@@ -146,27 +153,23 @@ struct SpendView: View {
                 if averagePerDay > 0 {
                     RuleMark(y: .value("Average", averagePerDay))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                        .foregroundStyle(.secondary)
-                        .annotation(position: .top, alignment: .leading) {
-                            Text("avg \(averagePerDay.formatted(.currency(code: "NZD"))) / day")
-                                .font(.caption2).foregroundStyle(.secondary)
-                        }
+                        .foregroundStyle(Color.secondary)
                 }
             }
-            .chartForegroundStyleScale([Self.nightsSeries: Color.accentColor, Self.vanSeries: Color.orange])
+            .chartForegroundStyleScale([Self.nightsSeries: Self.nightsColor, Self.vanSeries: Self.vanColor])
             .chartYAxis { AxisMarks(position: .leading) }
             .frame(height: 200)
         }
     }
 
-    private func groupCard(title: LocalizedStringKey, groups: [GroupTotal]) -> some View {
+    private func groupCard(title: LocalizedStringKey, color: Color, groups: [GroupTotal]) -> some View {
         Card(title: title) {
             Chart(groups) { group in
                 BarMark(
                     x: .value("NZ$", group.total),
                     y: .value("Group", group.name)
                 )
-                .foregroundStyle(Color.accentColor.gradient)
+                .foregroundStyle(color.gradient)
                 .annotation(position: .trailing) {
                     Text(Money.nzd(group.total)).font(.caption2).foregroundStyle(.secondary)
                 }

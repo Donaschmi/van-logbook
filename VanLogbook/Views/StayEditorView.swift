@@ -14,7 +14,9 @@ struct StayEditorView: View {
     @State private var placeName = ""
     @State private var region = ""
     @State private var campType = CampType.freedom
-    @State private var cost: Double = 0
+    /// Nil while the field is empty, which counts as free.
+    @State private var cost: Double?
+    @FocusState private var costFocused: Bool
     @State private var facilities: Set<Facility> = []
     @State private var rating = 0
     @State private var notes = ""
@@ -41,6 +43,35 @@ struct StayEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // What only you know comes first; the spot and the date are usually filled in already.
+                Section {
+                    Picker("Type", selection: $campType) {
+                        ForEach(CampType.allCases) { type in
+                            Label(type.label, systemImage: type.symbol).tag(type)
+                        }
+                    }
+                    HStack {
+                        Text(nights > 1 ? String(localized: "Cost per night") : String(localized: "Cost"))
+                        Spacer()
+                        Text("NZ$").foregroundStyle(.secondary)
+                        TextField("0", value: $cost, format: DecimalInput())
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .focused($costFocused)
+                            .frame(minWidth: 20)
+                            .fixedSize(horizontal: true, vertical: false)
+                    }
+                    // The field is only as wide as its number, so the whole row opens it.
+                    .contentShape(Rectangle())
+                    .onTapGesture { costFocused = true }
+                } footer: {
+                    if let cost, nights > 1, cost > 0 {
+                        Text("\((cost * Double(nights)).formatted(.currency(code: "NZD"))) in total.")
+                    } else {
+                        Text("Leave at 0 for a free night.")
+                    }
+                }
+
                 Section {
                     DatePicker(nights > 1 ? String(localized: "First night") : String(localized: "Night of"), selection: $date, displayedComponents: .date)
                     if stay == nil {
@@ -92,27 +123,6 @@ struct StayEditorView: View {
                         Text("Not set").tag("")
                         ForEach(regionOptions, id: \.self) { Text($0).tag($0) }
                     }
-                    Picker("Type", selection: $campType) {
-                        ForEach(CampType.allCases) { type in
-                            Label(type.label, systemImage: type.symbol).tag(type)
-                        }
-                    }
-                }
-
-                Section {
-                    HStack {
-                        Text("NZ$").foregroundStyle(.secondary)
-                        TextField("0", value: $cost, format: .number.precision(.fractionLength(0...2)))
-                            .keyboardType(.decimalPad)
-                    }
-                } header: {
-                    Text(nights > 1 ? String(localized: "Cost per night") : String(localized: "Cost"))
-                } footer: {
-                    if nights > 1 && cost > 0 {
-                        Text("\((cost * Double(nights)).formatted(.currency(code: "NZD"))) in total.")
-                    } else {
-                        Text("Leave at 0 for a free night.")
-                    }
                 }
 
                 Section("Facilities") {
@@ -163,6 +173,7 @@ struct StayEditorView: View {
                     Button("Save", action: save)
                 }
             }
+            .keyboardDoneButton()
             .onAppear(perform: load)
             .onChange(of: photoItem) { _, item in
                 guard let item else { return }
@@ -196,7 +207,7 @@ struct StayEditorView: View {
             placeName = stay.placeName
             region = stay.region
             campType = stay.campType
-            cost = stay.cost
+            cost = stay.cost == 0 ? nil : stay.cost
             facilities = stay.facilities
             rating = stay.rating
             notes = stay.notes
@@ -286,7 +297,7 @@ struct StayEditorView: View {
         target.placeName = placeName.trimmingCharacters(in: .whitespacesAndNewlines)
         target.region = region
         target.campType = campType
-        target.cost = max(0, cost)
+        target.cost = max(0, cost ?? 0)
         target.facilities = facilities
         target.rating = rating
         target.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -296,7 +307,7 @@ struct StayEditorView: View {
 
 struct FacilityGrid: View {
     @Binding var selection: Set<Facility>
-    private let columns = [GridItem(.adaptive(minimum: 100), spacing: 8)]
+    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 8)]
 
     var body: some View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
@@ -307,8 +318,7 @@ struct FacilityGrid: View {
                 } label: {
                     Label(facility.label, systemImage: facility.symbol)
                         .font(.footnote)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .lineLimit(2)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 7)
                         .frame(maxWidth: .infinity, alignment: .leading)
