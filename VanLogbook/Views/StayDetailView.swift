@@ -29,10 +29,11 @@ struct StayDetailView: View {
                     .id("\(stay.latitude),\(stay.longitude)")
                     .frame(height: 180)
                     .listRowInsets(EdgeInsets())
-                    if let directions {
-                        Link(destination: directions) {
-                            Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
-                        }
+                    Menu {
+                        if let appleMaps { Link("Apple Maps", destination: appleMaps) }
+                        if let googleMaps { Link("Google Maps", destination: googleMaps) }
+                    } label: {
+                        Label("Directions", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
                     }
                 }
             }
@@ -85,9 +86,14 @@ struct StayDetailView: View {
 
     private var coordinatesText: String { String(format: "%.5f, %.5f", stay.latitude, stay.longitude) }
 
-    /// Opens Apple Maps with the spot as the destination.
-    private var directions: URL? {
+    // Both open with the spot as the destination. Without the Google Maps app, its
+    // address opens in the browser.
+    private var appleMaps: URL? {
         URL(string: String(format: "https://maps.apple.com/?daddr=%.5f,%.5f&dirflg=d", stay.latitude, stay.longitude))
+    }
+
+    private var googleMaps: URL? {
+        URL(string: String(format: "https://www.google.com/maps/dir/?api=1&destination=%.5f,%.5f&travelmode=driving", stay.latitude, stay.longitude))
     }
 
     private var journalText: String {
