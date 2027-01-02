@@ -9,6 +9,7 @@ struct StayListView: View {
     @State private var showingReminder = false
     @State private var showingAbout = false
     @State private var showingTutorial = false
+    @State private var deleting: Stay?
     /// Two screens can't be shown at once, so Backup opens when the tutorial has closed.
     @State private var backupAfterTutorial = false
 
@@ -33,8 +34,11 @@ struct StayListView: View {
                             } label: {
                                 StayRow(stay: stay)
                             }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                // Not the destructive role: it would take the row away before the answer.
+                                Button("Delete") { deleting = stay }.tint(.red)
+                            }
                         }
-                        .onDelete(perform: delete)
                     }
                 }
             }
@@ -64,6 +68,12 @@ struct StayListView: View {
                     }
                 }
             }
+            .alert("Delete this night?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { item in
+                Button("Delete", role: .destructive) { delete(item) }
+                Button("Cancel", role: .cancel) {}
+            } message: { item in
+                Text("\(item.displayName), \(item.date.formatted(.dateTime.day().month())). You can't undo this.")
+            }
             .sheet(isPresented: $showingNew) { StayEditorView(stay: nil) }
             .sheet(isPresented: $showingExport) { ExportView(stays: stays) }
             .sheet(isPresented: $showingReminder) { EveningReminderView() }
@@ -89,8 +99,8 @@ struct StayListView: View {
         showingExport = true
     }
 
-    private func delete(at offsets: IndexSet) {
-        for index in offsets { context.delete(stays[index]) }
+    private func delete(_ stay: Stay) {
+        context.delete(stay)
         try? context.save()
     }
 }

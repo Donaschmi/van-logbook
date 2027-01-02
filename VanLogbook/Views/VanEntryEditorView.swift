@@ -12,7 +12,10 @@ struct VanEntryEditorView: View {
 
     @State private var kind: VanEntryKind
     @State private var date = Date.now
-    @State private var cost: Double = 0
+    /// Nil while the field is empty.
+    @State private var costInput: Double?
+    /// The cost the app worked out from litres and price, if any.
+    @State private var filledCost: Double?
     @State private var odometer: Int?
     @State private var litres: Double?
     @State private var pricePerLitre: Double?
@@ -50,6 +53,11 @@ struct VanEntryEditorView: View {
         _kind = State(initialValue: entry?.kind ?? kind)
     }
 
+    private var cost: Double {
+        get { costInput ?? 0 }
+        nonmutating set { costInput = newValue == 0 ? nil : newValue }
+    }
+
     private var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
 
     var body: some View {
@@ -76,7 +84,7 @@ struct VanEntryEditorView: View {
                 Section("Cost") {
                     HStack {
                         Text("NZ$").foregroundStyle(.secondary)
-                        TextField("0", value: $cost, format: .number.precision(.fractionLength(0...2)))
+                        TextField("0", value: $costInput, format: DecimalInput())
                             .keyboardType(.decimalPad)
                     }
                 }
@@ -166,6 +174,7 @@ struct VanEntryEditorView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Save", action: save) }
             }
+            .keyboardDoneButton()
             .onAppear(perform: load)
             .onChange(of: receiptItem) { _, item in
                 guard let item else { return }
@@ -175,8 +184,8 @@ struct VanEntryEditorView: View {
                 guard let item else { return }
                 Task { await loadOdometer(item) }
             }
-            .onChange(of: litres) { _, _ in fillCostIfEmpty() }
-            .onChange(of: pricePerLitre) { _, _ in fillCostIfEmpty() }
+            .onChange(of: litres) { _, _ in fillCost() }
+            .onChange(of: pricePerLitre) { _, _ in fillCost() }
             .fullScreenCover(item: $cameraTarget) { target in
                 CameraPicker { image in
                     Task {
@@ -230,14 +239,14 @@ struct VanEntryEditorView: View {
             HStack {
                 Text("Litres")
                 Spacer()
-                TextField("0.00", value: $litres, format: .number.precision(.fractionLength(0...2)))
+                TextField("0.00", value: $litres, format: DecimalInput())
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
             }
             HStack {
                 Text("Price per litre")
                 Spacer()
-                TextField("0.000", value: $pricePerLitre, format: .number.precision(.fractionLength(0...3)))
+                TextField("0.000", value: $pricePerLitre, format: DecimalInput(maxFractionDigits: 3))
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
             }
@@ -325,9 +334,12 @@ struct VanEntryEditorView: View {
         }
     }
 
-    private func fillCostIfEmpty() {
-        if cost == 0, let l = litres, let p = pricePerLitre, l > 0, p > 0 {
+    private func fillCost() {
+        // The fields change with every key: follow until the price is complete,
+        // but leave a cost that was typed or read from a receipt alone.
+        if cost == 0 || cost == filledCost, let l = litres, let p = pricePerLitre, l > 0, p > 0 {
             cost = (l * p * 100).rounded() / 100
+            filledCost = cost
         }
     }
 
